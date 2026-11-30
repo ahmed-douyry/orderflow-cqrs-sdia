@@ -1,0 +1,129 @@
+name: orderflow
+x-app: &app
+  restart: unless-stopped
+  profiles: [app]
+  environment: &env
+    CONFIG_SERVER_URL: http://config-service:9999
+    EUREKA_URL: http://discovery-service:8761/eureka/
+    AXON_SERVERS: axonserver:8124
+    KEYCLOAK_ISSUER: http://localhost:8180/realms/orderflow
+    KEYCLOAK_JWKS: http://keycloak:8080/realms/orderflow/protocol/openid-connect/certs
+    KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+  depends_on:
+    axonserver: {condition: service_started}
+    mysql: {condition: service_healthy}
+    keycloak: {condition: service_started}
+    kafka: {condition: service_started}
+    discovery-service: {condition: service_started}
+    config-service: {condition: service_started}
+services:
+  mysql:
+    image: mysql:8.4
+    command: ["--innodb-buffer-pool-size=64M", "--max-connections=70", "--performance-schema=OFF"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root-dev}
+      MYSQL_USER: orderflow
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-orderflow-dev}
+    ports: ["127.0.0.1:3307:3306"]
+    volumes: ["mysql-data:/var/lib/mysql", "./docker/mysql/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro"]
+    healthcheck: {test: ["CMD-SHELL", "mysqladmin ping -h localhost -p$$MYSQL_ROOT_PASSWORD --silent"], interval: 10s, timeout: 5s, retries: 30}
+  axonserver:
+    image: axoniq/axonserver:2024.2.4
+    environment:
+      AXONIQ_AXONSERVER_STANDALONE: "true"
+      AXONIQ_AXONSERVER_DEVMODE_ENABLED: "true"
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx256m -XX:ActiveProcessorCount=2"
+    ports: ["127.0.0.1:8024:8024", "127.0.0.1:8124:8124"]
+    volumes: ["axon-data:/axonserver/data", "axon-events:/axonserver/events"]
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:9092,EXTERNAL://:9094,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_LOG_RETENTION_HOURS: 24
+      KAFKA_HEAP_OPTS: "-Xms128m -Xmx256m"
+    ports: ["127.0.0.1:9094:9094"]
+    volumes: ["kafka-data:/tmp/kraft-combined-logs"]
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.1
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin-dev}
+      KC_HOSTNAME: http://localhost:8180
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      JAVA_OPTS_KC_HEAP: "-Xms64m -Xmx256m"
+      JAVA_OPTS_APPEND: "-XX:ActiveProcessorCount=2"
+    ports: ["127.0.0.1:8180:8080"]
+    volumes: ["keycloak-data:/opt/keycloak/data", "./docker/keycloak/orderflow-realm.json:/opt/keycloak/data/import/orderflow-realm.json:ro"]
+  discovery-service:
+    profiles: [app]
+    build: {context: ., args: {MODULE: discovery-service}}
+    ports: ["127.0.0.1:8761:8761"]
+  config-service:
+    profiles: [app]
+    build: {context: ., args: {MODULE: config-service}}
+    environment: {CONFIG_REPO: "file:/config-repo"}
+    volumes: ["./config-repo:/config-repo:ro"]
+    ports: ["127.0.0.1:9999:9999"]
+  customer-command-service:
+    <<: *app
+    build: {context: ., args: {MODULE: customer-command-service}}
+  customer-query-service:
+    <<: *app
+    build: {context: ., args: {MODULE: customer-query-service}}
+    environment:
+      <<: *env
+      DB_URL: jdbc:mysql://mysql:3306/customer_query
+      DB_PASSWORD: ${MYSQL_PASSWORD:-orderflow-dev}
+  inventory-command-service:
+    <<: *app
+    build: {context: ., args: {MODULE: inventory-command-service}}
+  inventory-query-service:
+    <<: *app
+    build: {context: ., args: {MODULE: inventory-query-service}}
+    environment:
+      <<: *env
+      DB_URL: jdbc:mysql://mysql:3306/inventory_query
+      DB_PASSWORD: ${MYSQL_PASSWORD:-orderflow-dev}
+  order-command-service:
+    <<: *app
+    build: {context: ., args: {MODULE: order-command-service}}
+  order-query-service:
+    <<: *app
+    build: {context: ., args: {MODULE: order-query-service}}
+    environment:
+      <<: *env
+      DB_URL: jdbc:mysql://mysql:3306/order_query
+      DB_PASSWORD: ${MYSQL_PASSWORD:-orderflow-dev}
+  analytics-service:
+    <<: *app
+    build: {context: ., args: {MODULE: analytics-service}}
+    ports: ["127.0.0.1:8087:8087"]
+    volumes: ["streams-state:/app/work/kafka-streams"]
+  gateway-service:
+    <<: *app
+    build: {context: ., args: {MODULE: gateway-service}}
+    ports: ["127.0.0.1:8888:8888"]
+  frontend:
+    profiles: [app]
+    build: ./frontend
+    ports: ["127.0.0.1:3000:80"]
+    depends_on: [gateway-service]
+volumes:
+  mysql-data:
+  axon-data:
+  axon-events:
+  kafka-data:
+  keycloak-data:
+  streams-state:

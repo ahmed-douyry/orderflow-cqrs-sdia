@@ -1,0 +1,57 @@
+{
+  "step": 2,
+  "title": "Routage et sécurité des services",
+  "captureContext": "Version finale, collecte du 30 novembre 2026. Pas de test rétroactif de la révision historique.",
+  "evidence": {
+    "security": {
+      "observedAt": "2026-11-30T23:29:18.965897+00:00",
+      "checks": [
+        {
+          "method": "GET",
+          "path": "/api/queries/customers",
+          "status": 401,
+          "response": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/queries/customers",
+          "status": 200,
+          "response": {
+            "items": 7
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/commands/customers",
+          "status": 403,
+          "response": null
+        }
+      ]
+    },
+    "junit": {
+      "command": "mvn -B -ntp verify",
+      "totals": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "name": "ma.enset.orderflow.security.ApiSecurityTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "timestamp": null,
+          "cases": [
+            "userCannotWrite",
+            "adminCanWrite",
+            "anonymousIsUnauthorized",
+            "userCanRead"
+          ]
+        }
+      ]
+    }
+  }
+}

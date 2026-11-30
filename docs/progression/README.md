@@ -9,5 +9,6 @@ Les tests Java ont été relancés : **34 tests, 0 échec, 0 erreur, 0 ignoré**
 | Étape | Fonctionnalité ou correctif | Captures et résultats |
 |---|---|---|
 | 01 | Fondations Maven et agrégats | [Fiche](./01.md) · [Fonctionnalité](images/01-function.png) · [Test](images/01-test.png) |
+| 02 | Routage et sécurité des services | [Fiche](./02.md) · [Fonctionnalité](images/02-function.png) · [Test](images/02-test.png) |
 
 Les sorties JSON et les noms des tests sont fournis dans `results/`. Les captures de test affichent ces résultats réels, sans exposer de JWT ni de mot de passe.
