@@ -1,0 +1,145 @@
+{
+  "step": 8,
+  "title": "Démarrage progressif et disponibilité",
+  "captureContext": "Version finale, collecte du 30 novembre 2026. Pas de test rétroactif de la révision historique.",
+  "evidence": {
+    "readiness": {
+      "observedAt": "2026-11-30T23:29:18.965897+00:00",
+      "command": "python3 scripts/wait-ready.py",
+      "exitCode": 0,
+      "stdout": "READY : Gateway, Keycloak, quatre lectures métier et Kafka Streams.\n"
+    },
+    "discovery": {
+      "observedAt": "2026-11-30T23:29:18.965897+00:00",
+      "request": "GET /eureka/apps",
+      "applications": {
+        "ORDER-COMMAND-SERVICE": [
+          "UP"
+        ],
+        "INVENTORY-QUERY-SERVICE": [
+          "UP"
+        ],
+        "CUSTOMER-COMMAND-SERVICE": [
+          "UP"
+        ],
+        "INVENTORY-COMMAND-SERVICE": [
+          "UP"
+        ],
+        "ANALYTICS-SERVICE": [
+          "UP"
+        ],
+        "CUSTOMER-QUERY-SERVICE": [
+          "UP"
+        ],
+        "GATEWAY-SERVICE": [
+          "UP"
+        ],
+        "ORDER-QUERY-SERVICE": [
+          "UP"
+        ]
+      }
+    },
+    "docker": {
+      "observedAt": "2026-11-30T23:29:18.965897+00:00",
+      "command": "docker compose --profile app ps -a",
+      "containers": [
+        {
+          "Service": "analytics-service",
+          "State": "running",
+          "Health": "",
+          "Status": "Up 31 minutes"
+        },
+        {
+          "Service": "axonserver",
+          "State": "running",
+          "Health": "",
+          "Status": "Up 46 minutes"
+        },
+        {
+          "Service": "config-service",
+          "State": "running",
+          "Health": "healthy",
+          "Status": "Up 46 minutes (healthy)"
+        },
+        {
+          "Service": "customer-command-service",
+          "State": "running",
+          "Health": "",
+          "Status": "Up 47 minutes"
+        },
+        {
+          "Service": "customer-query-service",
+          "State": "running",
+          "Health": "",
+          "Status": "Up 44 minutes"
+        },
+        {
+          "Service": "discovery-service",
+          "State": "running",
+          "Health": "healthy",
+          "Status": "Up 46 minutes (healthy)"
+        },
+        {
+          "Service": "frontend",
+          "State": "running",
+          "Health": "",
+          "Status": "Up 29 minutes"
+        },
+        {
+          "Service": "gateway-service",
+          "State": "running",
+          "Health": "",
+          "Status": "Up 44 minutes"
+        },
+        {
+          "Service": "inventory-command-service",
+          "State": "running",
+          "Health": "",
+          "Status": "Up 44 minutes"
+        },
+        {
+          "Service": "inventory-query-service",
+          "State": "running",
+          "Health": "",
+          "Status": "Up 44 minutes"
+        },
+        {
+          "Service": "kafka",
+          "State": "running",
+          "Health": "",
+          "Status": "Up 38 minutes"
+        },
+        {
+          "Service": "kafka-init",
+          "State": "exited",
+          "Health": "",
+          "Status": "Exited (0) 46 minutes ago"
+        },
+        {
+          "Service": "keycloak",
+          "State": "running",
+          "Health": "",
+          "Status": "Up 46 minutes"
+        },
+        {
+          "Service": "mysql",
+          "State": "running",
+          "Health": "healthy",
+          "Status": "Up 46 minutes (healthy)"
+        },
+        {
+          "Service": "order-command-service",
+          "State": "running",
+          "Health": "",
+          "Status": "Up 44 minutes"
+        },
+        {
+          "Service": "order-query-service",
+          "State": "running",
+          "Health": "",
+          "Status": "Up 35 minutes"
+        }
+      ]
+    }
+  }
+}

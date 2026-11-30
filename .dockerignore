@@ -4,6 +4,7 @@
 frontend
 docs
 work
+.env
 
 **/target/*.original
 **/target/classes

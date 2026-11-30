@@ -22,6 +22,8 @@ docker compose logs -f gateway-service
 curl http://localhost:8888/actuator/health
 ```
 
+Sur une machine disposant de peu de mémoire, remplacer le démarrage simultané par `bash scripts/start-docker.sh`. Ce script lance les services progressivement et attend leur état de santé. L'option `--no-build` réutilise les images déjà construites.
+
 | Interface | Adresse |
 |---|---|
 | Application React | http://localhost:3000 |
