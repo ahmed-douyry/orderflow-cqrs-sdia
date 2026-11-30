@@ -6,7 +6,7 @@ Application de gestion de clients, produits et commandes. Les trois domaines son
 
 ## Démarrage avec Docker
 
-Prérequis : JDK 21, Docker Compose v2, Node 22 pour le développement. Le wrapper fournit Maven. Pour les 15 conteneurs, prévoir idéalement 8 Go de RAM disponibles pour Docker (les JVM sont limitées pour la démonstration).
+Prérequis : JDK 21, Docker Compose v2, Node 22 pour le développement. Le wrapper fournit Maven. Pour les 15 conteneurs applicatifs, prévoir idéalement 4 à 6 Go de RAM disponibles pour Docker. Les JVM sont limitées pour la démonstration ; une initialisation ponctuelle prépare les droits du volume Kafka avant le démarrage du broker.
 
 ```bash
 ./mvnw clean verify
@@ -22,7 +22,7 @@ docker compose logs -f gateway-service
 curl http://localhost:8888/actuator/health
 ```
 
-Sur une machine disposant de peu de mémoire, remplacer le démarrage simultané par `bash scripts/start-docker.sh`. Ce script lance les services progressivement et attend leur état de santé. L'option `--no-build` réutilise les images déjà construites.
+Sur une machine disposant de peu de mémoire, remplacer le démarrage simultané par `bash scripts/start-docker.sh`. Ce script lance les services progressivement et attend leur état de santé. L'option `--no-build` réutilise les images déjà construites. Le profil fourni limite les heaps Java et allonge les délais de heartbeat Axon pour les démarrages sur une machine chargée.
 
 | Interface | Adresse |
 |---|---|

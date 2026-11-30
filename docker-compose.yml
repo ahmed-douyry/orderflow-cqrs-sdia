@@ -3,6 +3,7 @@ x-app: &app
   restart: unless-stopped
   profiles: [app]
   environment: &env
+    JAVA_TOOL_OPTIONS: "-Xms24m -Xmx80m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=24m -XX:ActiveProcessorCount=2 -Xss256k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Daxon.axonserver.heartbeat.timeout=60000 -Daxon.axonserver.keep-alive-timeout=60000"
     CONFIG_SERVER_URL: http://config-service:9999
     EUREKA_URL: http://discovery-service:8761/eureka/
     AXON_SERVERS: axonserver:8124
@@ -32,11 +33,19 @@ services:
     environment:
       AXONIQ_AXONSERVER_STANDALONE: "true"
       AXONIQ_AXONSERVER_DEVMODE_ENABLED: "true"
-      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx256m -XX:ActiveProcessorCount=2"
+      JAVA_TOOL_OPTIONS: "-Xms48m -Xmx192m -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=24m -Daxoniq.axonserver.keep-alive-timeout=60000 -Daxoniq.axonserver.client-heartbeat-timeout=60000"
     ports: ["127.0.0.1:8024:8024", "127.0.0.1:8124:8124"]
     volumes: ["axon-data:/axonserver/data", "axon-events:/axonserver/events"]
+  kafka-init:
+    image: apache/kafka:3.9.1
+    user: "0:0"
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["chown -R 1000:1000 /kafka-data"]
+    volumes: ["kafka-data:/kafka-data"]
   kafka:
     image: apache/kafka:3.9.1
+    depends_on:
+      kafka-init: {condition: service_completed_successfully}
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
@@ -52,7 +61,8 @@ services:
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
       KAFKA_LOG_RETENTION_HOURS: 24
       KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
-      KAFKA_HEAP_OPTS: "-Xms128m -Xmx256m"
+      KAFKA_HEAP_OPTS: "-Xms64m -Xmx160m"
+      KAFKA_OPTS: "-XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=24m"
     ports: ["127.0.0.1:9094:9094"]
     volumes: ["kafka-data:/tmp/kraft-combined-logs"]
   keycloak:
@@ -63,19 +73,23 @@ services:
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin-dev}
       KC_HOSTNAME: http://localhost:8180
       KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
-      JAVA_OPTS_KC_HEAP: "-Xms64m -Xmx256m"
-      JAVA_OPTS_APPEND: "-XX:ActiveProcessorCount=2"
+      JAVA_OPTS_KC_HEAP: "-Xms48m -Xmx160m"
+      JAVA_OPTS_APPEND: "-XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=24m"
     ports: ["127.0.0.1:8180:8080"]
     volumes: ["keycloak-data:/opt/keycloak/data", "./docker/keycloak/orderflow-realm.json:/opt/keycloak/data/import/orderflow-realm.json:ro"]
   discovery-service:
     profiles: [app]
     build: {context: ., args: {MODULE: discovery-service}}
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms24m -Xmx80m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=24m -XX:ActiveProcessorCount=2 -Xss256k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Daxon.axonserver.heartbeat.timeout=60000 -Daxon.axonserver.keep-alive-timeout=60000"
     ports: ["127.0.0.1:8761:8761"]
     healthcheck: {test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8761/actuator/health"], interval: 15s, timeout: 10s, retries: 40, start_period: 60s}
   config-service:
     profiles: [app]
     build: {context: ., args: {MODULE: config-service}}
-    environment: {CONFIG_REPO: "file:/config-repo"}
+    environment:
+      CONFIG_REPO: "file:/config-repo"
+      JAVA_TOOL_OPTIONS: "-Xms24m -Xmx80m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=24m -XX:ActiveProcessorCount=2 -Xss256k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Daxon.axonserver.heartbeat.timeout=60000 -Daxon.axonserver.keep-alive-timeout=60000"
     volumes: ["./config-repo:/config-repo:ro"]
     ports: ["127.0.0.1:9999:9999"]
     healthcheck: {test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9999/actuator/health"], interval: 15s, timeout: 10s, retries: 40, start_period: 60s}
@@ -87,6 +101,7 @@ services:
     build: {context: ., args: {MODULE: customer-query-service}}
     environment:
       <<: *env
+      JAVA_TOOL_OPTIONS: "-Xms24m -Xmx96m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=24m -XX:ActiveProcessorCount=2 -Xss256k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Daxon.axonserver.heartbeat.timeout=60000 -Daxon.axonserver.keep-alive-timeout=60000"
       DB_URL: jdbc:mysql://mysql:3306/customer_query
       DB_PASSWORD: ${MYSQL_PASSWORD:-orderflow-dev}
   inventory-command-service:
@@ -97,6 +112,7 @@ services:
     build: {context: ., args: {MODULE: inventory-query-service}}
     environment:
       <<: *env
+      JAVA_TOOL_OPTIONS: "-Xms24m -Xmx96m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=24m -XX:ActiveProcessorCount=2 -Xss256k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Daxon.axonserver.heartbeat.timeout=60000 -Daxon.axonserver.keep-alive-timeout=60000"
       DB_URL: jdbc:mysql://mysql:3306/inventory_query
       DB_PASSWORD: ${MYSQL_PASSWORD:-orderflow-dev}
   order-command-service:
@@ -107,12 +123,16 @@ services:
     build: {context: ., args: {MODULE: order-query-service}}
     environment:
       <<: *env
+      JAVA_TOOL_OPTIONS: "-Xms24m -Xmx96m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=24m -XX:ActiveProcessorCount=2 -Xss256k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Daxon.axonserver.heartbeat.timeout=60000 -Daxon.axonserver.keep-alive-timeout=60000"
       DB_URL: jdbc:mysql://mysql:3306/order_query
       DB_PASSWORD: ${MYSQL_PASSWORD:-orderflow-dev}
   analytics-service:
     <<: *app
     build: {context: ., args: {MODULE: analytics-service}}
     ports: ["127.0.0.1:8087:8087"]
+    environment:
+      <<: *env
+      JAVA_TOOL_OPTIONS: "-Xms24m -Xmx96m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=24m -XX:ActiveProcessorCount=2 -Xss256k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Daxon.axonserver.heartbeat.timeout=60000 -Daxon.axonserver.keep-alive-timeout=60000"
     volumes: ["streams-state:/app/work/kafka-streams"]
   gateway-service:
     <<: *app
