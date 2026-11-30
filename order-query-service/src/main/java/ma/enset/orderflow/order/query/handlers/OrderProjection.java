@@ -9,6 +9,8 @@ import ma.enset.orderflow.order.query.entities.*;
 import ma.enset.orderflow.order.query.repositories.*;
 @Component @ProcessingGroup("order-projection") @Transactional
 public class OrderProjection {
+    @org.springframework.context.annotation.Bean
+    org.axonframework.eventhandling.ListenerInvocationErrorHandler projectionErrorHandler() { return org.axonframework.eventhandling.PropagatingErrorHandler.instance(); }
     private final PurchaseOrderRepository orders; private final OutboxRepository outbox;
     public OrderProjection(PurchaseOrderRepository orders,OutboxRepository outbox) { this.orders=orders; this.outbox=outbox; }
     @EventHandler public void on(OrderCreated e,org.axonframework.eventhandling.ReplayStatus replay) {

@@ -9,6 +9,8 @@ import ma.enset.orderflow.customer.query.entities.Customer;
 import ma.enset.orderflow.customer.query.repositories.CustomerRepository;
 @Component @ProcessingGroup("customer-projection") @Transactional
 public class CustomerProjection {
+    @org.springframework.context.annotation.Bean
+    org.axonframework.eventhandling.ListenerInvocationErrorHandler projectionErrorHandler() { return org.axonframework.eventhandling.PropagatingErrorHandler.instance(); }
     private final CustomerRepository repo;
     public CustomerProjection(CustomerRepository repo) { this.repo=repo; }
     @EventHandler public void on(CustomerCreated e) { save(e.id(),e.name(),e.address(),e.email(),e.phone()); }

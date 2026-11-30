@@ -2,6 +2,7 @@ package ma.enset.orderflow.gateway;
 
 import org.springframework.context.annotation.*;
 import org.springframework.cloud.gateway.route.*;
+import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
 import org.springframework.security.web.server.SecurityWebFilterChain;
 import org.springframework.security.oauth2.server.resource.authentication.*;

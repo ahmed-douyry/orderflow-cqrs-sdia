@@ -9,6 +9,8 @@ import ma.enset.orderflow.inventory.query.entities.*;
 import ma.enset.orderflow.inventory.query.repositories.*;
 @Component @ProcessingGroup("inventory-projection") @Transactional
 public class InventoryProjection {
+    @org.springframework.context.annotation.Bean
+    org.axonframework.eventhandling.ListenerInvocationErrorHandler projectionErrorHandler() { return org.axonframework.eventhandling.PropagatingErrorHandler.instance(); }
     private final ProductRepository products; private final CategoryRepository categories;
     public InventoryProjection(ProductRepository products,CategoryRepository categories) { this.products=products; this.categories=categories; }
     @EventHandler public void on(CategoryCreated e) { Category c=new Category(); c.id=e.id(); c.name=e.name(); c.description=e.description(); categories.save(c); }

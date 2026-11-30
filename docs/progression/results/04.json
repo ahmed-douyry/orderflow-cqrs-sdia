@@ -1,0 +1,80 @@
+{
+  "step": 4,
+  "title": "Erreurs métier distribuées",
+  "captureContext": "Version finale, collecte du 30 novembre 2026. Pas de test rétroactif de la révision historique.",
+  "evidence": {
+    "api": {
+      "observedAt": "2026-11-30T23:29:18.965897+00:00",
+      "checks": [
+        {
+          "method": "POST",
+          "path": "/api/commands/customers",
+          "status": 400,
+          "response": {
+            "type": "about:blank",
+            "title": "Bad Request",
+            "status": 400,
+            "detail": "Validation failed for argument [0] in public ma.enset.orderflow.api.Domain$Accepted ma.enset.orderflow.customer.command.controllers.CustomerCommandController.create(ma.enset.orderflow.customer.command.controllers.CustomerCommandController$CustomerRequest): [Field error in object 'customerRequest' on field 'email': rejected value [incorrect]; codes [Email.customerRequest.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [customerRequest.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@33688089,.*]; default message [must be a well-formed email address]] ",
+            "instance": "/api/commands/customers"
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/commands/products/250c6209-f939-49f7-bdb3-eb7aae3a5f7d/stock",
+          "status": 400,
+          "response": {
+            "type": "about:blank",
+            "title": "Bad Request",
+            "status": 400,
+            "detail": "Stock insuffisant ou dépassement",
+            "instance": "/api/commands/products/250c6209-f939-49f7-bdb3-eb7aae3a5f7d/stock"
+          }
+        }
+      ],
+      "stockUnchanged": true
+    },
+    "customer": {
+      "observedAt": "2026-11-30T23:29:18.965897+00:00",
+      "update": {
+        "method": "PUT",
+        "path": "/api/commands/customers/c6845e33-18d1-479d-bbae-3ac3b625993a",
+        "status": 200,
+        "response": {
+          "id": "c6845e33-18d1-479d-bbae-3ac3b625993a"
+        }
+      },
+      "projectedCustomer": {
+        "id": "c6845e33-18d1-479d-bbae-3ac3b625993a",
+        "name": "Client test 1796081253 vérifié",
+        "address": "Mohammedia",
+        "email": "test@example.ma",
+        "phone": "0600000000"
+      }
+    },
+    "junit": {
+      "command": "mvn -B -ntp verify",
+      "totals": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "name": "ma.enset.orderflow.security.ApiErrorsTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "timestamp": null,
+          "cases": [
+            "missingEntityIsNotFound",
+            "infrastructureFailuresRemainUnavailable",
+            "localValidationIsBadRequest",
+            "remoteValidationKeepsItsStructuredDetails"
+          ]
+        }
+      ]
+    }
+  }
+}
