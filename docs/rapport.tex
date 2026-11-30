@@ -693,13 +693,13 @@
 \setcounter{tocdepth}{1}
 \renewcommand{\contentsname}{}
 \makeatletter\renewcommand{\@cftmaketoctitle}{}\makeatother
-\lstdefinestyle{draculajava}{style=draculastyle,language=Java,breaklines=true,basicstyle=\ttfamily\fontsize{7}{9}\selectfont}
+\lstdefinestyle{draculajava}{style=draculastyle,language=Java,breaklines=true,basicstyle=\ttfamily\fontsize{7}{9}\selectfont\color{draculafg}}
 \begin{document}
 
 % ------------------------------------------
 % PAGE DE GARDE AMÉLIORÉE
 % ------------------------------------------
-\begin{titlepage}
+\hypersetup{pageanchor=false,pdfauthor={Ahmed Douyry},pdftitle={OrderFlow - Examen blanc SDIA}}\begin{titlepage}
 \begin{tikzpicture}[remember picture, overlay]
     % 1. Fond général très doux
     \fill[lightbg] (current page.south west) rectangle (current page.north east);
@@ -874,7 +874,7 @@
     \end{tcolorbox}
 \end{tcbraster}
 
-\end{titlepage}
+\end{titlepage}\hypersetup{pageanchor=true}\pagenumbering{roman}
 
 % ------------------------------------------
 % SOMMAIRE
@@ -899,6 +899,7 @@ drop fuzzy shadow,
 % CONTENU DE RÉFÉRENCE
 % ------------------------------------------
 
+\pagenumbering{arabic}
 \section{Contexte et périmètre}
 Le sujet demande une application distribuée gérant les clients, les produits et leurs catégories, ainsi que les commandes multi-lignes. OrderFlow implémente les onze points demandés avec Java 21, Spring Boot 3.5.7, Spring Cloud 2025.0.0 et le starter Axon 4.11.3. Le frontend est développé en React 19 avec TypeScript.
 
@@ -906,7 +907,7 @@ Le sujet demande une application distribuée gérant les clients, les produits e
 \begin{kpicard}{3}{Domaines}{Clients, catalogue, commandes}\end{kpicard}
 \begin{kpicard}{6}{Processus métier}{Command et Query séparés}\end{kpicard}
 \begin{kpicard}{5 s}{Fenêtre Kafka}{Nombre et montant}\end{kpicard}
-\begin{kpicard}{21}{Tests Java}{Agrégats, JPA, Streams}\end{kpicard}
+\begin{kpicard}{34}{Tests Java}{Agrégats, JPA, Streams}\end{kpicard}
 \end{tcbraster}
 \begin{focusbox}[CQRS et Event Sourcing]
 Les commandes expriment une intention et sont validées par les agrégats. Les événements immuables constituent la source de vérité dans Axon Server. Les vues de lecture sont des projections MySQL reconstructibles. Une lecture immédiatement après une écriture peut donc être temporairement en retard.
@@ -943,6 +944,7 @@ arr/.style={-{Stealth},thick,draw=poshcyan}]
 \draw[arr,<->] (query)--(mysql);
 \draw[arr] (mysql)--node[right,font=\tiny]{Outbox publisher}(kafka);
 \draw[arr] (kafka)--(streams);
+\draw[arr,dashed,<->] (streams.west)--++(-1.1,0) |- (gw.west);
 \end{tikzpicture}}
 \caption{Architecture déployable. Les projections lisent les événements Axon ; leur persistance reste propre à chaque service.}\label{fig:architecture}
 \end{figure}
@@ -961,7 +963,7 @@ rel/.style={-{Stealth},thick,draw=poshcyan}]
 \node[cls] (line) at (0.5,-11) {\textbf{OrderLine}\\\rule{4.8cm}{.3pt}\\id : UUID\\productId : UUID\\productName : String\\quantity : int\\unitPrice : BigDecimal\\discount : BigDecimal};
 \draw[rel] (customer)--node[left]{1 \quad passe \quad 0..*}(order);
 \draw[rel] (category)--node[right]{1 \quad classe \quad 0..*}(product);
-\draw[rel] (order.south)--node[left]{1 \quad contient \quad 1..*}(line.north west);
+\draw[draw=poshcyan,thick,{Diamond}-] (order.south)--node[left]{1 \quad contient \quad 1..*}(line.north west);
 \draw[rel] (line.north east)--node[right]{0..* \quad référence \quad 1}(product.south);
 \end{tikzpicture}}
 \caption{Modèle global logique. Les références traversant les microservices sont des identifiants, sans association JPA distante.}\label{fig:classes}
@@ -988,6 +990,7 @@ Keycloak & Realm OrderFlow et clés de signature & 8180 \\
 Les volumes Docker conservent l'historique Axon, les données MySQL, Kafka, Keycloak et le stockage local Streams. Un arrêt des conteneurs ne doit pas effacer ces volumes.
 \end{calloutNote}
 
+\newpage
 \section{Customer-Service}
 Le module Command reçoit les créations et modifications de clients. L'agrégat vérifie les champs obligatoires, les tailles et le format de l'email. Il émet \texttt{CustomerCreated} ou \texttt{CustomerUpdated}. Le module Query applique ces événements dans la table de lecture et expose des queries de liste et de détail.
 
@@ -1003,22 +1006,30 @@ Les catégories et les produits sont deux types d'agrégats. La catégorie d'un 
 Les états sont Disponible, Rupture, Production et Abandon. Une baisse du stock à zéro provoque automatiquement l'état Rupture ; un réapprovisionnement réactive un produit auparavant en rupture. L'abandon est définitif.
 
 \begin{vscodebox}[style=draculajava]{ProductAggregate.java : variation du stock}
-@CommandHandler public void handle(ChangeStock c) {
-        require(state!=ProductState.DISCONTINUED,"Produit abandonné");
-        long next=(long)stock+c.delta(); require(next>=0 && next<=Integer.MAX_VALUE,"Stock insuffisant ou dépassement");
-        require(c.delta()!=0,"Variation nulle");
-        ProductState nextState=next==0 ? ProductState.OUT_OF_STOCK : state==ProductState.OUT_OF_STOCK ? ProductState.AVAILABLE : state;
-        apply(new StockChanged(id,(int)next,nextState));
-    }
+@CommandHandler
+  public void handle(ChangeStock c) {
+    require(state != ProductState.DISCONTINUED, "Produit abandonné");
+    long next = (long) stock + c.delta();
+    require(next >= 0 && next <= Integer.MAX_VALUE, "Stock insuffisant ou dépassement");
+    require(c.delta() != 0, "Variation nulle");
+    ProductState nextState =
+        next == 0
+            ? ProductState.OUT_OF_STOCK
+            : state == ProductState.OUT_OF_STOCK ? ProductState.AVAILABLE : state;
+    apply(new StockChanged(id, (int) next, nextState));
+  }
 \end{vscodebox}
 \begin{calloutTip}[Évolution déterministe]
 Les handlers de sourcing appliquent uniquement les événements. Les validations et les décisions restent dans les handlers de commandes, afin qu'un replay ne dépende pas de la date courante ou d'une API externe.
 \end{calloutTip}
 
+\newpage
 \section{Order-Service}
 Une commande comprend entre une et cent lignes, avec un seul regroupement par produit. Chaque ligne contient une quantité positive, le prix issu du catalogue et une remise entre zéro et un. Le montant est calculé avec \texttt{BigDecimal} et un arrondi de chaque ligne à deux décimales.
 
 Le service vérifie l'existence du client, la disponibilité et la quantité projetée des produits. Les dates et l'adresse de livraison sont validées. Les statuts suivent un automate explicite : Créée, Activée, En préparation, Expédiée, Livrée ; l'abandon reste possible avant expédition.
+
+Les refus métier transportent un code de validation et un message dans les détails d'une exception Axon. L'API peut ainsi restituer une erreur HTTP 400 après le passage gRPC. Les listes de lecture utilisent également des records enveloppes dont les champs génériques conservent le type des DTO pendant la sérialisation JSON.
 \begin{focusbox}[Exemple monétaire]
 Deux unités à 100,50 MAD avec une remise de 10\% donnent : $2 \times 100{,}50 \times (1-0{,}10)=180{,}90$ MAD. Le prix et le total sont calculés côté serveur.
 \end{focusbox}
@@ -1047,11 +1058,17 @@ La projection de \texttt{OrderCreated} et son enregistrement d'outbox sont valid
 
 Une panne après l'envoi et avant le marquage peut générer un doublon. Chaque fenêtre conserve les identifiants des commandes déjà comptées. Le timestamp original est réutilisé lors d'une reprise, de sorte qu'un doublon vise la même fenêtre. La topologie utilise \texttt{exactly\_once\_v2}, une tolérance de retard de dix secondes et une rétention d'une heure.
 \begin{vscodebox}[style=draculajava]{AnalyticsTopology.java : fenêtre et agrégation}
-.groupBy((id,event) -> "ALL",Grouped.with(Serdes.String(),events))
-            .windowedBy(TimeWindows.ofSizeAndGrace(Duration.ofSeconds(5),Duration.ofSeconds(10)))
-            .aggregate(WindowTotals::new,(key,event,total) -> total.add(event),
-                Materialized.<String,WindowTotals,WindowStore<org.apache.kafka.common.utils.Bytes,byte[]>>as(STORE)
-                    .withKeySerde(Serdes.String()).withValueSerde(totals).withRetention(Duration.ofHours(1)));
+.groupBy((id, event) -> "ALL", Grouped.with(Serdes.String(), events))
+        .windowedBy(TimeWindows.ofSizeAndGrace(Duration.ofSeconds(5), Duration.ofSeconds(10)))
+        .aggregate(
+            WindowTotals::new,
+            (key, event, total) -> total.add(event),
+            Materialized
+                .<String, WindowTotals, WindowStore<org.apache.kafka.common.utils.Bytes, byte[]>>as(
+                    STORE)
+                .withKeySerde(Serdes.String())
+                .withValueSerde(totals)
+                .withRetention(Duration.ofHours(1)));
 \end{vscodebox}
 Les Interactive Queries lisent les fenêtres non vides. Le frontend les actualise toutes les trois secondes. La métrique porte sur les commandes créées, y compris celles abandonnées ultérieurement ; ce n'est pas un chiffre d'affaires encaissé. Le replay Axon reconstruit les projections sans republier l'historique vers Kafka.
 
@@ -1071,7 +1088,9 @@ Gérer le catalogue et les stocks & \redcross & \greencheck \\
 Créer une commande et changer son statut & \redcross & \greencheck \\
 \end{featureTable}\caption{Matrice d'autorisation.}\label{tab:roles}
 \end{table}
-Les contrôles visuels sont documentés dans le fichier de validation du dépôt.
+\begin{figure}[H]\centering\begin{tcolorbox}[colback=white,colframe=mypurple!20,drop fuzzy shadow]\includegraphics[width=\textwidth]{images/dashboard-desktop.png}\end{tcolorbox}\caption{Vue d'ensemble et commandes persistées.}\end{figure}
+\begin{figure}[H]\centering\begin{tcolorbox}[colback=white,colframe=mypurple!20,drop fuzzy shadow]\includegraphics[width=\textwidth]{images/order-detail.png}\end{tcolorbox}\caption{Détail des lignes et cycle de livraison.}\end{figure}
+
 
 \newpage
 \section{Sécurité OAuth2 et OpenID Connect}
@@ -1101,9 +1120,25 @@ Le profil Docker par défaut démarre l'infrastructure seule. Le profil \texttt{
 
 \newpage
 \section{Validation et analyse des résultats}
-Les vingt et un tests Java couvrent les validations clients, les variations de stock, les transitions interdites, les remises, les dates, la projection JPA, l'outbox et les frontières temporelles Kafka. Le \texttt{TopologyTestDriver} injecte deux fois une même commande et vérifie qu'elle n'est comptée qu'une fois dans une fenêtre de cinq secondes.
+Les trente-quatre tests Java couvrent la sérialisation des listes, les erreurs distribuées, la compatibilité gRPC, les rôles de sécurité, les validations clients, les variations de stock, les transitions interdites, les remises, les dates, la projection JPA, l'outbox et les frontières temporelles Kafka. Le \texttt{TopologyTestDriver} injecte deux fois une même commande et vérifie qu'elle n'est comptée qu'une fois dans une fenêtre de cinq secondes.
 
-La compilation des treize projets du réacteur Maven (parent compris) a abouti avec succès. Le frontend compile en mode production et son audit npm ne signale aucune vulnérabilité. Le fichier de validation du dépôt détaille les vérifications de déploiement et du parcours réel.
+\begin{table}[H]\centering
+\begin{modernTable}{colspec={X[l] X[l]}}
+\textbf{Contrôle} & \textbf{Résultat observé} \\
+Réacteur Maven & 34 tests ; aucun échec, erreur ou test ignoré \\
+Frontend React & Build TypeScript/Vite réussi ; audit npm sans vulnérabilité \\
+Déploiement Docker & 15 conteneurs en fonctionnement ; 8 clients Eureka UP \\
+Parcours distribué & 8 scénarios réels validés via la Gateway \\
+Sécurité & Anonyme : 401 ; USER : lecture 200, écriture 403 \\
+Calcul monétaire & 2 articles à 100,50 MAD, remise 10 \% : 180,90 MAD \\
+Kafka Streams & Outbox consommée ; nombre et total dans une fenêtre de 5 s \\
+Contrôle React & Commande créée et activée ; compte USER en consultation \\
+\end{modernTable}\caption{Synthèse des vérifications exécutées.}\end{table}
+
+La validation utilise MySQL, Axon Server, Keycloak et Kafka réels. Elle a permis de corriger un nom de colonne réservé MySQL, la dépendance native C++ de RocksDB et le réglage mémoire du broker Kafka. Les volumes et l'identité persistante Axon sont conservés après recréation des conteneurs.
+
+Les contrôles navigateur portent sur les largeurs 1440, 768 et 390 pixels, la navigation mobile, les formulaires et l'absence de boutons d'écriture pour le rôle USER. Le catalogue du compte de consultation affiche les données persistées, avec une console sans erreur ni avertissement. Les résultats horodatés sont fournis dans \texttt{docs/validation-evidence.json} et \texttt{docs/smoke-result.json}.
+
 
 \begin{calloutNote}[Limites et évolutions]
 Les endpoints de liste ne sont pas paginés. L'analytics tourne sur une instance ; un déploiement multi-instance doit router les Interactive Queries vers les partitions propriétaires. Le catalogue n'inclut pas de suppression ni de recherche SQL avancée. Ces choix concentrent la réalisation sur les fonctionnalités essentielles du sujet.

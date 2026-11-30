@@ -1,0 +1,16 @@
+\begin{table}[H]\centering
+\begin{modernTable}{colspec={X[l] X[l]}}
+\textbf{Contrôle} & \textbf{Résultat observé} \\
+Réacteur Maven & 34 tests ; aucun échec, erreur ou test ignoré \\
+Frontend React & Build TypeScript/Vite réussi ; audit npm sans vulnérabilité \\
+Déploiement Docker & 15 conteneurs en fonctionnement ; 8 clients Eureka UP \\
+Parcours distribué & 8 scénarios réels validés via la Gateway \\
+Sécurité & Anonyme : 401 ; USER : lecture 200, écriture 403 \\
+Calcul monétaire & 2 articles à 100,50 MAD, remise 10 \% : 180,90 MAD \\
+Kafka Streams & Outbox consommée ; nombre et total dans une fenêtre de 5 s \\
+Contrôle React & Commande créée et activée ; compte USER en consultation \\
+\end{modernTable}\caption{Synthèse des vérifications exécutées.}\end{table}
+
+La validation utilise MySQL, Axon Server, Keycloak et Kafka réels. Elle a permis de corriger un nom de colonne réservé MySQL, la dépendance native C++ de RocksDB et le réglage mémoire du broker Kafka. Les volumes et l'identité persistante Axon sont conservés après recréation des conteneurs.
+
+Les contrôles navigateur portent sur les largeurs 1440, 768 et 390 pixels, la navigation mobile, les formulaires et l'absence de boutons d'écriture pour le rôle USER. Le catalogue du compte de consultation affiche les données persistées, avec une console sans erreur ni avertissement. Les résultats horodatés sont fournis dans \texttt{docs/validation-evidence.json} et \texttt{docs/smoke-result.json}.

@@ -20,5 +20,6 @@ Les tests Java ont été relancés : **34 tests, 0 échec, 0 erreur, 0 ignoré**
 | 10 | Stockage Kafka et fenêtres de cinq secondes | [Fiche](./10.md) · [Fonctionnalité](images/10-function.png) · [Test](images/10-test.png) |
 | 11 | Projection MySQL et outbox | [Fiche](./11.md) · [Fonctionnalité](images/11-function.png) · [Test](images/11-test.png) |
 | 12 | Formulaires adaptés au mobile | [Fiche](./12.md) · [Fonctionnalité](images/12-function.png) · [Test](images/12-test.png) |
+| 13 | Rapport final et résultats de validation | [Fiche](./13.md) · [Fonctionnalité](images/13-function.png) · [Test](images/13-test.png) |
 
 Les sorties JSON et les noms des tests sont fournis dans `results/`. Les captures de test affichent ces résultats réels, sans exposer de JWT ni de mot de passe.

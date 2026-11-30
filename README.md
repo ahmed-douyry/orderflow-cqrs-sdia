@@ -24,6 +24,8 @@ curl http://localhost:8888/actuator/health
 
 Sur une machine disposant de peu de mémoire, remplacer le démarrage simultané par `bash scripts/start-docker.sh`. Ce script lance les services progressivement et attend leur état de santé. L'option `--no-build` réutilise les images déjà construites. Le profil fourni limite les heaps Java et allonge les délais de heartbeat Axon pour les démarrages sur une machine chargée.
 
+Kafka dispose d'un heap de 256 Mo et d'un tampon de déduplication du log cleaner de 32 Mo, adaptés à cette démonstration locale. Les résultats vérifiés sont consignés dans [docs/validation.md](docs/validation.md).
+
 | Interface | Adresse |
 |---|---|
 | Application React | http://localhost:3000 |
@@ -57,6 +59,8 @@ docker compose --profile app start
 ```
 
 Les volumes conservent MySQL, les événements Axon, Kafka, Keycloak et l'état Kafka Streams. `docker compose down` conserve également les volumes. Ne supprimer les volumes que pour une réinitialisation volontaire des données.
+
+Axon utilise une identité de nœud stable (`AXONSERVER_NODE_NAME`, par défaut `axonserver`). Conserver ce nom lorsqu'un volume Axon déjà initialisé est réutilisé : la configuration persistante du serveur le référence après une recréation de conteneur.
 
 ## Ouvrir dans IntelliJ IDEA
 
@@ -238,3 +242,7 @@ Le dossier `docs` contient le rapport PDF et sa source LaTeX, les diagrammes et 
 - [Compatibilité Spring Cloud / Spring Boot](https://spring.io/projects/spring-cloud)
 
 L'implémentation adapte ces principes au domaine de l'examen et sépare les six processus Command/Query. L'historique Git utilise les heures réelles de travail du 30 novembre 2026, dans le créneau demandé, sans antidatage.
+
+## Rapport et validation
+
+Le [rapport PDF](docs/rapport.pdf), sa [source LaTeX](docs/rapport.tex), les [résultats de validation](docs/validation.md) et les captures de l’application se trouvent dans `docs/`. Le rapport contient les réponses aux onze points du sujet.
