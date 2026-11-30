@@ -22,7 +22,7 @@ public class PurchaseOrder {
   public OrderStatus status;
 
   @Convert(converter = LinesConverter.class)
-  @Column(columnDefinition = "TEXT")
+  @Column(name = "order_lines", columnDefinition = "TEXT")
   public List<OrderLine> lines;
 
   @Column(precision = 18, scale = 2)

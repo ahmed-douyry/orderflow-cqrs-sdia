@@ -30,7 +30,11 @@ services:
     healthcheck: {test: ["CMD-SHELL", "mysqladmin ping -h localhost -p$$MYSQL_ROOT_PASSWORD --silent"], interval: 10s, timeout: 5s, retries: 30}
   axonserver:
     image: axoniq/axonserver:2024.2.4
+    hostname: ${AXONSERVER_NODE_NAME:-axonserver}
     environment:
+      AXONIQ_AXONSERVER_NAME: ${AXONSERVER_NODE_NAME:-axonserver}
+      AXONIQ_AXONSERVER_HOSTNAME: axonserver
+      AXONIQ_AXONSERVER_INTERNAL_HOSTNAME: ${AXONSERVER_NODE_NAME:-axonserver}
       AXONIQ_AXONSERVER_STANDALONE: "true"
       AXONIQ_AXONSERVER_DEVMODE_ENABLED: "true"
       JAVA_TOOL_OPTIONS: "-Xms48m -Xmx192m -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=24m -Daxoniq.axonserver.keep-alive-timeout=60000 -Daxoniq.axonserver.client-heartbeat-timeout=60000"
@@ -60,8 +64,9 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
       KAFKA_LOG_RETENTION_HOURS: 24
+      KAFKA_LOG_CLEANER_DEDUPE_BUFFER_SIZE: 33554432
       KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
-      KAFKA_HEAP_OPTS: "-Xms64m -Xmx160m"
+      KAFKA_HEAP_OPTS: "-Xms64m -Xmx256m"
       KAFKA_OPTS: "-XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=24m"
     ports: ["127.0.0.1:9094:9094"]
     volumes: ["kafka-data:/tmp/kraft-combined-logs"]
