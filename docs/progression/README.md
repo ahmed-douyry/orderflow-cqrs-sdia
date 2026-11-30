@@ -13,5 +13,6 @@ Les tests Java ont été relancés : **34 tests, 0 échec, 0 erreur, 0 ignoré**
 | 03 | Frontend React et authentification | [Fiche](./03.md) · [Fonctionnalité](images/03-function.png) · [Test](images/03-test.png) |
 | 04 | Erreurs métier distribuées | [Fiche](./04.md) · [Fonctionnalité](images/04-function.png) · [Test](images/04-test.png) |
 | 05 | Rapport et parcours de démonstration | [Fiche](./05.md) · [Fonctionnalité](images/05-function.png) · [Test](images/05-test.png) |
+| 06 | Compatibilité Axon et gRPC | [Fiche](./06.md) · [Fonctionnalité](images/06-function.png) · [Test](images/06-test.png) |
 
 Les sorties JSON et les noms des tests sont fournis dans `results/`. Les captures de test affichent ces résultats réels, sans exposer de JWT ni de mot de passe.

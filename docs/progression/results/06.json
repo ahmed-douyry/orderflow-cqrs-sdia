@@ -1,0 +1,29 @@
+{
+  "step": 6,
+  "title": "Compatibilité Axon et gRPC",
+  "captureContext": "Version finale, collecte du 30 novembre 2026. Pas de test rétroactif de la révision historique.",
+  "evidence": {
+    "junit": {
+      "command": "mvn -B -ntp verify",
+      "totals": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "name": "ma.enset.orderflow.customer.command.GrpcCompatibilityTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "timestamp": null,
+          "cases": [
+            "grpcMetadataUsesACompatibleGuavaVersion"
+          ]
+        }
+      ]
+    }
+  }
+}
