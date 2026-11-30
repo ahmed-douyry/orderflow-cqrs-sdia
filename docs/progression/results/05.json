@@ -1,0 +1,23 @@
+{
+  "step": 5,
+  "title": "Rapport et parcours de démonstration",
+  "captureContext": "Version finale, collecte du 30 novembre 2026. Pas de test rétroactif de la révision historique.",
+  "evidence": {
+    "smoke": {
+      "executedAt": "2026-11-30T23:27:48.272188+00:00",
+      "checks": [
+        "OAuth2 : anonyme 401, USER lecture 200 et écriture 403",
+        "Customer : commande puis projection distribuée",
+        "Inventory : catégorie, produit, stock et prix persistés",
+        "Inventory : stock négatif refusé",
+        "Order : prix catalogue et remise exacts, total 180,90 MAD",
+        "Order : transition CREATED → DELIVERED refusée",
+        "Order : cycle complet jusqu’à DELIVERED",
+        "Kafka : outbox → broker → Streams, fenêtre de 5 secondes"
+      ],
+      "orderId": "deb3d946-2413-4955-9d92-9095e90adb34",
+      "total": "180.90",
+      "windowStart": 1796081255000
+    }
+  }
+}

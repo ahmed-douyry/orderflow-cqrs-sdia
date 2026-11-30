@@ -12,6 +12,9 @@ import org.springframework.kafka.support.serializer.JsonSerde;
 @Configuration @EnableKafkaStreams
 public class AnalyticsTopology {
     public static final String STORE="order-windows";
+    @Bean public org.apache.kafka.clients.admin.NewTopic orderEvents() {
+        return org.springframework.kafka.config.TopicBuilder.name("orders.created").partitions(1).replicas(1).build();
+    }
     @Bean public KTable<Windowed<String>,WindowTotals> windows(StreamsBuilder builder) { return build(builder); }
     public static KTable<Windowed<String>,WindowTotals> build(StreamsBuilder builder) {
         JsonSerde<OrderMetric> events=new JsonSerde<>(OrderMetric.class); events.ignoreTypeHeaders();

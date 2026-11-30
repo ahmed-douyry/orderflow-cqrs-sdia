@@ -14,8 +14,8 @@ x-app: &app
     mysql: {condition: service_healthy}
     keycloak: {condition: service_started}
     kafka: {condition: service_started}
-    discovery-service: {condition: service_started}
-    config-service: {condition: service_started}
+    discovery-service: {condition: service_healthy}
+    config-service: {condition: service_healthy}
 services:
   mysql:
     image: mysql:8.4
@@ -70,12 +70,14 @@ services:
     profiles: [app]
     build: {context: ., args: {MODULE: discovery-service}}
     ports: ["127.0.0.1:8761:8761"]
+    healthcheck: {test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8761/actuator/health"], interval: 15s, timeout: 10s, retries: 40, start_period: 60s}
   config-service:
     profiles: [app]
     build: {context: ., args: {MODULE: config-service}}
     environment: {CONFIG_REPO: "file:/config-repo"}
     volumes: ["./config-repo:/config-repo:ro"]
     ports: ["127.0.0.1:9999:9999"]
+    healthcheck: {test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:9999/actuator/health"], interval: 15s, timeout: 10s, retries: 40, start_period: 60s}
   customer-command-service:
     <<: *app
     build: {context: ., args: {MODULE: customer-command-service}}

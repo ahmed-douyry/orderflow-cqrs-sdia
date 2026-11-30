@@ -1,0 +1,1121 @@
+\documentclass[11pt, a4paper]{article}
+
+% ==========================================
+% --- UNIVERSAL PREAMBLE BLOCK ---
+% ==========================================
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[french]{babel}
+
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{Noto Sans Mono}
+
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tabularray}
+\UseTblrLibrary{booktabs}
+\usepackage{fontawesome5}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{raster}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, positioning, shapes.geometric}
+\usepackage{amsmath}
+\usepackage{microtype}  
+
+% ==========================================
+% --- VARIABLES DU DOCUMENT (À PERSONNALISER) ---
+% ==========================================
+\newcommand{\ecole}{ENSET MOHAMMEDIA}
+\newcommand{\universite}{UNIVERSITÉ HASSAN II DE CASABLANCA}
+\newcommand{\filiere}{Master SDIA}
+\newcommand{\filierelong}{Systèmes Distribués et Intelligence Artificielle}
+\newcommand{\annee}{Année Universitaire 2026--2027}
+\newcommand{\module}{Systèmes distribués}
+\newcommand{\typedoc}{Rapport de l’examen blanc}
+\newcommand{\sujet}{OrderFlow : gestion distribuée des commandes}
+\newcommand{\soustitre}{CQRS, Event Sourcing, analyse en temps réel et sécurité OIDC}
+\newcommand{\auteur}{Ahmed Douyry}
+\newcommand{\email}{ahmed.douyry@gmail.com}
+\newcommand{\github}{github.com/ahmed-douyry}
+\newcommand{\encadrant}{Pr. Mohamed YOUSSFI}
+\newcommand{\dateRendu}{30 novembre 2026} % \today génère la date du jour automatiquement
+\newcommand{\portfolioUrl}{https://github.com/ahmed-douyry}
+\newcommand{\portfolioTxt}{github.com/ahmed-douyry}
+
+% ==========================================
+% --- COULEURS MODERNES (THÈME) ---
+% ==========================================
+\definecolor{mypurple}{HTML}{6B21A8} % Couleur principale (moderne)
+\definecolor{mypurpledark}{HTML}{3B0764}
+\definecolor{mypurplelight}{HTML}{F3E8FF}
+\definecolor{myred}{HTML}{E11D48}    % Couleur d'accentuation
+\definecolor{darkbg}{HTML}{1E1E1E}   % Pour le terminal
+\definecolor{codegray}{HTML}{F8F9FA}
+\definecolor{lightbg}{HTML}{F8FAFC}  % Fond très clair (page de garde)
+\definecolor{darkblue}{HTML}{1E293B} % Bleu ardoise foncé
+
+% --- COULEURS THÈME UBUNTU & OH MY POSH (TERMINAL) ---
+\definecolor{ubuntubg}{HTML}{300A24}    % Fond aubergine
+\definecolor{ubuntubar}{HTML}{1E1E1E}   % Barre de titre sombre
+\definecolor{ubuntutext}{HTML}{EEEEEC}  % Texte clair
+\definecolor{ubuntugreen}{HTML}{8AE234} % Vert prompt/commandes
+\definecolor{ubuntucyan}{HTML}{34E2E2}  % Cyan dossiers
+\definecolor{poshorange}{HTML}{D85820}  % Orange Ubuntu / Oh My Posh
+\definecolor{poshgray}{HTML}{E4E4E4}    % Gris clair segment utilisateur
+\definecolor{poshcyan}{HTML}{0087AF}    % Cyan profond segment chemin
+\definecolor{poshdark}{HTML}{2E3436}    % Texte sombre utilisateur
+\definecolor{poshdarkcyan}{HTML}{005F87}% Séparateur chevrons chemin
+
+% --- COULEUR SEPARATOR ---
+\definecolor{separator}{HTML}{E5D9F2}
+
+% --- COULEURS THÈME DRACULA (VS CODE) ---
+\definecolor{draculabg}{HTML}{000000} % Fond totalement dark (Noir pur)
+\definecolor{draculafg}{HTML}{F8F8F2}
+\definecolor{draculacomment}{HTML}{6272A4}
+\definecolor{draculapink}{HTML}{FF79C6}
+\definecolor{draculayellow}{HTML}{F1FA8C}
+\definecolor{draculacyan}{HTML}{8BE9FD}
+\definecolor{draculagreen}{HTML}{50FA7B}
+\definecolor{draculaorange}{HTML}{FFB86C}
+
+% COULEURS BOUTONS MAC & ICÔNES
+\definecolor{macred}{HTML}{FF5F56}
+\definecolor{macyellow}{HTML}{FFBD2E}
+\definecolor{macgreen}{HTML}{27C93F}
+
+% COULEURS CALLOUTS / ADMONITIONS (STYLE OBSIDIAN / GITHUB)
+\definecolor{tipbg}{HTML}{F0FDF4}
+\definecolor{tipborder}{HTML}{16A34A}
+\definecolor{warnbg}{HTML}{FFFBEB}
+\definecolor{warnborder}{HTML}{D97706}
+\definecolor{dangerbg}{HTML}{FEF2F2}
+\definecolor{dangerborder}{HTML}{DC2626}
+\definecolor{notebg}{HTML}{F5F3FF}
+\definecolor{noteborder}{HTML}{6B21A8}
+
+% Package pour styliser la table des matières
+\usepackage{tocloft}
+
+% Hyperref doit toujours être chargé en dernier
+\usepackage[colorlinks=true, linkcolor=mypurple, urlcolor=mypurple, citecolor=myred]{hyperref}
+
+% Détection de -shell-escape et chargement des bibliothèques tcolorbox
+\usepackage{pdftexcmds}
+\makeatletter
+\ifnum\pdf@shellescape=1
+  \tcbuselibrary{minted}
+\fi
+\makeatother
+\tcbuselibrary{listings}
+
+% ==========================================
+% --- CONFIGURATION DES LISTES (Puces modernes) ---
+% ==========================================
+\usepackage{enumitem}
+\setlist[itemize,1]{label=\textcolor{mypurple}{\textbullet}, leftmargin=*}
+\setlist[itemize,2]{label=\textcolor{mypurple!60}{$\circ$}, leftmargin=*}
+
+% ==========================================
+% --- CONFIGURATION DES EN-TÊTES / PIEDS ---
+% ==========================================
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{22pt} % Résolution du warning fancyhdr
+\fancyhead[L]{\fontsize{9}{11}\sffamily\color{gray} \module}
+\fancyhead[R]{\fontsize{9}{11}\sffamily\color{gray} \filiere}
+\fancyfoot[C]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{mypurple!30}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+% ==========================================
+% --- CONFIGURATION DE LA TABLE DES MATIÈRES ---
+% ==========================================
+\renewcommand{\cftsecfont}{\sffamily\bfseries\color{mypurple}}
+\renewcommand{\cftsecpagefont}{\sffamily\color{gray}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftsecdotsep}}
+\renewcommand{\cftsecdotsep}{\cftdot}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsecnumwidth}{2em}
+\renewcommand{\cftsubsecfont}{\sffamily\color{gray!80!black}}
+\renewcommand{\cftsubsecpagefont}{\sffamily\color{gray}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftsubsecdotsep}}
+\renewcommand{\cftsubsecdotsep}{\cftdot}
+\setlength{\cftsubsecindent}{2em}
+\setlength{\cftsubsecnumwidth}{2.5em}
+
+% ==========================================
+% --- CONFIGURATION DES TITRES DE SECTION ---
+% ==========================================
+\titleformat{\section}
+  {\normalfont\Large\bfseries\sffamily\color{mypurple}}
+  {\thesection.}
+  {0.5em}
+  {}
+  [\vspace{0.2ex}\color{mypurple!20}\titlerule]
+  
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\sffamily\color{gray!80!black}}
+  {\thesubsection}
+  {1em}
+  {}
+
+% ==========================================
+% --- CONFIGURATION DES CODES SOURCES ---
+% ==========================================
+\lstdefinelanguage{XMLStyled}{
+  morestring=[b]",
+  morecomment=[s]{<!--}{-->},
+  stringstyle=\color{myred},
+  identifierstyle=\color{black},
+  keywordstyle=\color{mypurple}\bfseries,
+  morekeywords={
+    xsd:schema,xsd:element,xsd:complexType,xsd:sequence,xsd:simpleType,
+    xsd:restriction,xsd:enumeration,xsd:attribute,xsd:extension,
+    xsd:simpleContent,xsd:minInclusive,xsd:maxInclusive
+  }
+}
+
+\lstdefinestyle{moderncode}{
+    basicstyle=\ttfamily\small,
+    numbers=left,
+    numberstyle=\scriptsize\color{gray},
+    stepnumber=1,
+    numbersep=10pt,
+    frame=none,
+    backgroundcolor=\color{codegray},
+    breaklines=true,
+    breakatwhitespace=false,
+    showstringspaces=false,
+    tabsize=2,
+    keepspaces=true,
+    captionpos=b,
+    xleftmargin=15pt,
+    xrightmargin=5pt,
+    frameshape={}{}{}{},
+    morestring=[b]",
+    morecomment=[s]{<!--}{-->},
+    stringstyle=\color{myred},
+    identifierstyle=\color{black},
+    keywordstyle=\color{mypurple}\bfseries
+}
+\lstset{style=moderncode}
+
+% --- STYLE LISTINGS: THÈME DRACULA ---
+\lstdefinestyle{draculastyle}{
+    language=Python,
+    backgroundcolor=\color{draculabg},
+    basicstyle=\ttfamily\footnotesize\color{draculafg},
+    identifierstyle=\color{draculafg}, 
+    keywordstyle=\color{draculapink}\bfseries,
+    stringstyle=\color{draculayellow},
+    commentstyle=\color{draculacomment}\itshape,
+    numberstyle=\tiny\color{draculacomment},
+    numbers=left,
+    stepnumber=1,
+    numbersep=10pt,
+    xleftmargin=24pt,
+    xrightmargin=5pt,
+    showstringspaces=false,
+    breaklines=true,
+    tabsize=4,
+    keepspaces=true,
+    emph={def, return, class, from, import, as, pass, if, elif, else, for, while, in, @tool},
+    emphstyle=\color{draculapink}\bfseries,
+    emph={[2]query, str, results, llm, agent, prompt, model, tools, temperature},
+    emphstyle={[2]\color{draculaorange}},
+    emph={[3]ChatOllama, HumanMessage, tool, create_react_agent, rag_search_opt},
+    emphstyle={[3]\color{draculacyan}}
+}
+
+% ==========================================
+% --- ICÔNES MODERNES (FONTAWESOME 5) ---
+% ==========================================
+\newcommand{\webicon}{\faGlobe}
+\newcommand{\greencheck}{\textcolor{macgreen}{\faCheckCircle}}
+\newcommand{\redcross}{\textcolor{myred}{\faTimesCircle}}
+\newcommand{\infocircle}{\textcolor{mypurple}{\faInfoCircle}}
+
+% ==========================================
+% --- ENVIRONNEMENTS TABULARRAY (TABLEAUX MODERNES) ---
+% ==========================================
+% Définition d'un composant de tableau réutilisable dans le préambule
+\NewTblrEnviron{modernTable}
+\SetTblrInner[modernTable]{
+    width = \textwidth,
+    rowsep = 6pt,
+    cells = {font = \sffamily, valign = m},
+    row{1} = {bg = mypurple, fg = white, font = \sffamily\bfseries}, % En-tête auto
+    row{even[2-Z]} = {bg = codegray}, % Lignes paires colorées automatiquement
+    hline{1,Z} = {1pt, mypurple},     % Bordures haut et bas
+}
+
+% Tableau pour matrice de comparaison (Feature Matrix)
+\NewTblrEnviron{featureTable}
+\SetTblrInner[featureTable]{
+    width = \textwidth,
+    rowsep = 6.5pt,
+    cells = {font = \sffamily, valign = m},
+    row{1} = {bg = mypurplelight!80, font = \sffamily\bfseries},
+    hline{1,2,Z} = {0.8pt, mypurple!50},
+}
+
+
+% 1. Boîte Focus (Material Design)
+\newtcolorbox{focusbox}[1][Focus]{
+  enhanced,
+  colback=white,
+  colframe=mypurple,
+  boxrule=1pt,
+  arc=4pt,
+  drop fuzzy shadow=gray!30,
+  title={\sffamily\bfseries #1},
+  coltitle=white,
+  attach boxed title to top left={xshift=15pt, yshift=-10pt},
+  boxed title style={
+    colback=mypurple,
+    arc=3pt,
+    outer arc=3pt,
+    boxrule=0pt
+  },
+  top=15pt,
+  bottom=10pt,
+  left=15pt,
+  right=15pt,
+  fontupper=\normalfont
+}
+
+% 2. Citation / Point clé épuré
+\newtcolorbox{citationbox}[1][]{
+  enhanced,
+  frame hidden,
+  colback=mypurplelight!30,
+  borderline west={4pt}{0pt}{mypurple},
+  fontupper=\itshape,
+  before skip=1.5em,
+  after skip=1.5em,
+  top=10pt,
+  bottom=10pt,
+  #1
+}
+
+% 3. Boîte d'Information Minimaliste
+\newtcolorbox{infobox}[1][Remarque]{
+  enhanced,
+  colback=codegray,
+  frame hidden,
+  borderline west={3pt}{0pt}{gray!40},
+  title={\infocircle\quad \textcolor{mypurple}{#1}},
+  coltitle=mypurple,
+  colbacktitle=codegray,
+  fonttitle=\sffamily\bfseries,
+  attach title to upper,
+  after title={\par\vspace{0.2em}},
+  top=8pt,
+  bottom=8pt,
+  left=10pt,
+  arc=4pt
+}
+
+% 4. Boîte "Étape de Processus" (Numérotation Auto)
+\newcounter{stepcounter}
+\newtcolorbox{etapebox}[1][]{
+  enhanced,
+  colback=white,
+  colframe=gray!40,
+  boxrule=0.5pt,
+  arc=4pt,
+  left=35pt,
+  right=10pt,
+  top=10pt,
+  bottom=10pt,
+  drop fuzzy shadow=gray!15,
+  before skip=1em,
+  after skip=1em,
+  before={\par\medskip\noindent\stepcounter{stepcounter}},after={\par\medskip},
+  overlay={
+    \node[fill=mypurple, text=white, circle, inner sep=0pt, minimum size=20pt, font=\sffamily\bfseries] at ([xshift=22pt]frame.west) {\thestepcounter};
+  },
+  #1
+}
+
+% ==========================================
+% --- COMPOSANTS MODERNES : BADGES, CALLOUTS & KPI ---
+% ==========================================
+
+% 1. Badges & Pills en ligne (Tags & Statuts)
+\newtcbox{\badge}[1][mypurple]{
+  on line,
+  arc=3pt,
+  colback=#1!10,
+  colframe=#1!40,
+  fontupper=\sffamily\scriptsize\bfseries\color{#1!80!black},
+  boxrule=0.5pt,
+  boxsep=0pt,
+  left=4pt, right=4pt, top=2pt, bottom=2pt
+}
+
+\newtcbox{\pill}[1][mypurple]{
+  on line,
+  arc=8pt,
+  colback=#1,
+  colframe=#1,
+  fontupper=\sffamily\bfseries\tiny\color{white},
+  boxrule=0pt,
+  boxsep=0pt,
+  left=6pt, right=6pt, top=2pt, bottom=2pt
+}
+
+% 2. Touches de Clavier (<kbd> 3D)
+\newtcbox{\keystroke}{
+  on line,
+  arc=2.5pt,
+  colback=gray!10,
+  colframe=gray!40,
+  fontupper=\ttfamily\scriptsize\bfseries\color{gray!90!black},
+  boxrule=0.6pt,
+  drop fuzzy shadow=gray!40,
+  boxsep=0pt,
+  left=3.5pt, right=3.5pt, top=1.5pt, bottom=1.5pt
+}
+
+% 3. Boîtes d'Alerte Sémantiques (Style GitHub / Obsidian)
+\tcbset{
+  calloutstyle/.style={
+    enhanced,
+    breakable,
+    boxrule=0pt,
+    leftrule=3.5pt,
+    arc=3pt,
+    outer arc=3pt,
+    top=7pt,
+    bottom=7pt,
+    left=10pt,
+    right=10pt,
+    attach title to upper,
+    after title={\par\vspace{3pt}},
+    fonttitle=\sffamily\bfseries\normalsize,
+    drop fuzzy shadow=gray!12
+  }
+}
+
+\newtcolorbox{calloutTip}[1][Astuce \& Bonnes Pratiques]{
+  calloutstyle,
+  colback=tipbg,
+  colframe=tipborder,
+  coltitle=tipborder,
+  title={\textcolor{tipborder}{\faLightbulb}\hspace{0.5em}#1}
+}
+
+\newtcolorbox{calloutWarning}[1][Mise en Garde]{
+  calloutstyle,
+  colback=warnbg,
+  colframe=warnborder,
+  coltitle=warnborder,
+  title={\textcolor{warnborder}{\faExclamationTriangle}\hspace{0.5em}#1}
+}
+
+\newtcolorbox{calloutDanger}[1][Attention Critique]{
+  calloutstyle,
+  colback=dangerbg,
+  colframe=dangerborder,
+  coltitle=dangerborder,
+  title={\textcolor{dangerborder}{\faFire}\hspace{0.5em}#1}
+}
+
+\newtcolorbox{calloutNote}[1][Note Technique]{
+  calloutstyle,
+  colback=notebg,
+  colframe=noteborder,
+  coltitle=noteborder,
+  title={\textcolor{noteborder}{\faBookmark}\hspace{0.5em}#1}
+}
+
+% 4. Cartes d'Indicateurs Clés (KPI & Dashboard IA)
+\newtcolorbox{kpicard}[3]{
+  enhanced,
+  colback=white,
+  colframe=mypurple!25,
+  boxrule=0.8pt,
+  arc=6pt,
+  drop fuzzy shadow=gray!15,
+  top=8pt,
+  bottom=8pt,
+  left=2pt,
+  right=2pt,
+  halign=center,
+  valign=center,
+  before upper={%
+    {\fontsize{17}{20}\selectfont\sffamily\bfseries\color{mypurple} #1} \par\vspace{3pt}%
+    {\footnotesize\sffamily\bfseries\color{gray!80!black} #2} \par\vspace{2pt}%
+    {\scriptsize\sffamily #3}%
+  }
+}
+
+
+% ==========================================
+% --- THEME TERMINAL OH MY POSH (POWERLINE TIKZ) ---
+% ==========================================
+
+% 1. Symboles et icônes d'OS (Ubuntu par défaut, personnalisable avec FontAwesome / Nerd Fonts)
+\newcommand{\poshUbuntuIcon}{%
+  \begin{tikzpicture}[baseline=-0.35ex]
+    \node[circle, fill=white, inner sep=0pt, minimum size=11.2pt] {
+      \raisebox{0.06ex}{\textcolor{poshorange}{\fontsize{7.5}{8}\selectfont\faUbuntu}}
+    };
+  \end{tikzpicture}%
+}
+\newcommand{\poshLinuxIcon}{%
+  \begin{tikzpicture}[baseline=-0.35ex]
+    \node[circle, fill=white, inner sep=0pt, minimum size=11.2pt] {
+      \raisebox{0.06ex}{\textcolor{poshorange}{\fontsize{7.5}{8}\selectfont\faLinux}}
+    };
+  \end{tikzpicture}%
+}
+\newcommand{\poshAppleIcon}{%
+  \begin{tikzpicture}[baseline=-0.35ex]
+    \node[circle, fill=white, inner sep=0pt, minimum size=11.2pt] {
+      \raisebox{0.06ex}{\textcolor{poshorange}{\fontsize{7.5}{8}\selectfont\faApple}}
+    };
+  \end{tikzpicture}%
+}
+\newcommand{\poshWindowsIcon}{%
+  \begin{tikzpicture}[baseline=-0.35ex]
+    \node[circle, fill=white, inner sep=0pt, minimum size=11.2pt] {
+      \raisebox{0.06ex}{\textcolor{poshorange}{\fontsize{7.5}{8}\selectfont\faWindows}}
+    };
+  \end{tikzpicture}%
+}
+
+% 2. Séparateur de dossiers Oh My Posh vectoriel (flèche chevron pleine hauteur conforme à terminale.png)
+\newcommand{\poshsep}{%
+  \hspace{1.2mm}%
+  \tikz[baseline=-3.2pt, line width=0.85pt]{%
+    \draw[poshdarkcyan] (0, 2.25mm) -- (1.5mm, 0) -- (0, -2.25mm);%
+  }%
+  \hspace{1.2mm}%
+}
+
+% 3. Ligne 1 : Segments Powerline vectoriels emboîtés + connecteur supérieur
+\newcommand{\poshprompt}[3][\poshUbuntuIcon]{%
+  % #1: Icône OS (défaut: Ubuntu)
+  % #2: Nom d'utilisateur (ex: yazid)
+  % #3: Chemin (ex: \string~ \poshsep Bureau \poshsep Master\_SDIA \poshsep Template)
+  \begin{tikzpicture}[baseline=-0.6ex, every node/.style={inner sep=0pt}]
+    \def\segH{4.5mm}      % Hauteur d'un bloc Powerline
+    \def\chw{1.8mm}       % Largeur de pointe du chevron
+    \def\connR{1.2mm}     % Rayon de courbure du connecteur
+    \def\connExt{3.5mm}   % Déport gauche du connecteur
+    \def\wIco{6.0mm}      % Largeur bloc OS
+    
+    % Mesures automatiques des largeurs de texte
+    \node[anchor=west, font=\ttfamily\footnotesize] (txtUser) at (0,0) {\hspace{2.0mm}#2\hspace{2.0mm}};
+    \node[anchor=west, font=\ttfamily\footnotesize] (txtPath) at (0,0) {\hspace{2.0mm}#3\hspace{2.0mm}};
+    
+    \path let \p1 = ($(txtUser.east)-(txtUser.west)$) in coordinate (Wuser) at (\x1, 0);
+    \path let \p1 = (Wuser) in \pgfextra{\xdef\uW{\x1}};
+    
+    \path let \p1 = ($(txtPath.east)-(txtPath.west)$) in coordinate (Wpath) at (\x1, 0);
+    \path let \p1 = (Wpath) in \pgfextra{\xdef\pW{\x1}};
+
+    % Connecteur : ligne supérieure vers le bas
+    \draw[poshorange, line width=1.1pt, rounded corners=\connR]
+      (-\chw, 0) -- (-\chw-\connExt, 0) -- (-\chw-\connExt, -6.5pt);
+      
+    % Segment 1 : Orange (Badge Logo OS)
+    \fill[poshorange]
+      (-\chw, 0) -- (0, \segH/2) -- (\wIco, \segH/2) -- (\wIco+\chw, 0)
+      -- (\wIco, -\segH/2) -- (0, -\segH/2) -- cycle;
+    \node at (\wIco/2, 0) {#1};
+    
+    % Segment 2 : Gris clair (Utilisateur)
+    \fill[poshgray]
+      (\wIco, \segH/2) -- ++(\uW, 0) -- ++(\chw, -\segH/2) -- ++(-\chw, -\segH/2)
+      -- ++(-\uW, 0) -- ++(\chw, \segH/2) -- ++(-\chw, \segH/2) -- cycle;
+    \node[font=\ttfamily\footnotesize, text=poshdark] at ($(\wIco+\chw/2+\uW/2, 0)$) {#2};
+    
+    % Segment 3 : Cyan (Chemin)
+    \fill[poshcyan]
+      (\wIco+\uW, \segH/2) -- ++(\pW, 0) -- ++(\chw, -\segH/2) -- ++(-\chw, -\segH/2)
+      -- ++(-\pW, 0) -- ++(\chw, \segH/2) -- ++(-\chw, \segH/2) -- cycle;
+    \node[font=\ttfamily\footnotesize, text=white] at ($(\wIco+\uW+\chw/2+\pW/2, 0)$) {#3};
+  \end{tikzpicture}%
+}
+
+% 4. Ligne 2 : Connecteur inférieur + (optionnellement venv) + symbole $
+\newcommand{\poshcmd}[1][]{%
+  % #1: Environnement virtuel optionnel (ex: env_ai310)
+  \begin{tikzpicture}[baseline=-0.6ex, every node/.style={inner sep=0pt}]
+    \def\chw{1.8mm}
+    \def\connR{1.2mm}
+    \def\connExt{3.5mm}
+    \draw[poshorange, line width=1.1pt, rounded corners=\connR]
+      (-\chw-\connExt, 6.5pt) -- (-\chw-\connExt, 0) -- (0.8mm, 0);
+  \end{tikzpicture}%
+  \if\relax\detokenize{#1}\relax
+    \hspace{1.5mm}\textcolor{poshorange}{\textbf{\$}}\ %
+  \else
+    \hspace{1.2mm}\textcolor{poshcyan}{\footnotesize(#1)}\ \textcolor{poshorange}{\textbf{\$}}\ %
+  \fi
+}
+
+% 5. Terminal Linux (GNOME/Ubuntu) avec support thème Oh My Posh
+\newtcblisting{terminalbox}[1][]{
+  enhanced,
+  colback=ubuntubg,
+  colframe=ubuntubar,
+  colbacktitle=ubuntubar, % Fond de l'en-tête en sombre
+  arc=5pt,
+  boxrule=1pt,
+  drop fuzzy shadow=gray!30,
+  title={
+     \makebox[0pt][l]{\textcolor{ubuntugreen}{\faTerminal}}%
+     \hfill \textcolor{white!90}{\scriptsize\sffamily #1} \hfill
+     \makebox[0pt][r]{%
+       % Contrôles GNOME (minimiser, maximiser, fermer)
+       \tikz{\fill[gray!40] (0,0) circle (3.5pt); \draw[darkgray, line width=0.5pt] (-1.5pt,0) -- (1.5pt,0);}~%
+       \tikz{\fill[gray!40] (0,0) circle (3.5pt); \draw[darkgray, line width=0.5pt] (-1.5pt,-1.5pt) rectangle (1.5pt,1.5pt);}~%
+       \tikz{\fill[gray!40] (0,0) circle (3.5pt); \draw[darkgray, line width=0.5pt] (-1.5pt,-1.5pt) -- (1.5pt,1.5pt) (-1.5pt,1.5pt) -- (1.5pt,-1.5pt);}%
+     }
+  },
+  coltitle=white,
+  fonttitle=\sffamily,
+  top=6pt,
+  bottom=5pt,
+  left=4pt,
+  right=5pt,
+  listing engine=listings,
+  listing only,
+  listing options={
+      xleftmargin=0pt, % Annule la marge gauche héritée de la config globale
+      xrightmargin=0pt,
+      language={}, % Désactive la coloration des mots clés par défaut
+      basicstyle=\ttfamily\footnotesize\color{ubuntutext},
+      identifierstyle=\color{ubuntutext}, % Force le texte en clair
+      keywordstyle=\color{ubuntutext},
+      stringstyle=\color{ubuntutext},
+      backgroundcolor=\color{ubuntubg},
+      numbers=none, % Supprime les numéros de ligne
+      breaklines=true,
+      escapeinside={(*@}{@*)}, % Permet d'insérer des macros TikZ et couleurs dans le terminal
+      showstringspaces=false,
+      columns=fullflexible, % Conserve les espaces pour les tableaux de terminaux
+      keepspaces=true
+  }
+}
+
+% 6. Éditeur VS Code (Thème Dracula)
+% Si compilé avec -shell-escape, utilise minted (Pygments automatique).
+% Sinon, bascule automatiquement sur listings (draculastyle) pour une compatibilité totale.
+\makeatletter
+\ifnum\pdf@shellescape=1
+  % Style des numéros de ligne pour minted (Dracula : monospace, discret et intégré)
+  \renewcommand{\theFancyVerbLine}{\ttfamily\scriptsize\textcolor{draculacomment}{\arabic{FancyVerbLine}}}
+  
+  \newtcblisting{vscodebox}[2][]{
+    enhanced,
+    colback=draculabg,
+    colframe=gray!15!black, 
+    arc=6pt,
+    boxrule=1pt,
+    drop fuzzy shadow=gray!40,
+    title={
+      \vspace{2pt}
+      \begin{tikzpicture}[baseline=-0.3em]
+         \fill[macred] (0,0) circle (3pt); 
+         \fill[macyellow] (0.45,0) circle (3pt); 
+         \fill[macgreen] (0.9,0) circle (3pt);
+      \end{tikzpicture}
+      \hfill \textcolor{draculacyan}{\faJava}\ \textcolor{draculafg!80}{\footnotesize\sffamily\bfseries #2} \hfill \null
+    },
+    coltitle=white,
+    fonttitle=\sffamily,
+    top=4pt,
+    bottom=4pt,
+    left=2pt,
+    right=5pt,
+    listing only,
+    minted language=python,
+    minted style=dracula,
+    minted options={
+      fontsize=\footnotesize,
+      linenos,
+      numbersep=10pt,
+      xleftmargin=24pt,
+      breaklines=true,
+      tabsize=4,
+      #1
+    }
+  }
+\else
+  \newtcblisting{vscodebox}[2][]{
+    enhanced,
+    colback=draculabg,
+    colframe=gray!15!black, 
+    arc=6pt,
+    boxrule=1pt,
+    drop fuzzy shadow=gray!40,
+    title={
+      \vspace{2pt}
+      \begin{tikzpicture}[baseline=-0.3em]
+         \fill[macred] (0,0) circle (3pt); 
+         \fill[macyellow] (0.45,0) circle (3pt); 
+         \fill[macgreen] (0.9,0) circle (3pt);
+      \end{tikzpicture}
+      \hfill \textcolor{draculacyan}{\faJava}\ \textcolor{draculafg!80}{\footnotesize\sffamily\bfseries #2} \hfill \null
+    },
+    coltitle=white,
+    fonttitle=\sffamily,
+    top=4pt,
+    bottom=4pt,
+    left=2pt,
+    right=5pt,
+    listing only,
+    listing options={style=draculastyle, #1}
+  }
+\fi
+\makeatother
+
+
+% ==========================================
+% --- DÉBUT DU DOCUMENT ---
+% ==========================================
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\sffamily\color{mypurpledark}}{\thesubsubsection}{0.8em}{}
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{}
+\makeatletter\renewcommand{\@cftmaketoctitle}{}\makeatother
+\lstdefinestyle{draculajava}{style=draculastyle,language=Java,breaklines=true,basicstyle=\ttfamily\fontsize{7}{9}\selectfont}
+\begin{document}
+
+% ------------------------------------------
+% PAGE DE GARDE AMÉLIORÉE
+% ------------------------------------------
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+    % 1. Fond général très doux
+    \fill[lightbg] (current page.south west) rectangle (current page.north east);
+    
+    % 2. Vague supérieure polygonale moderne (Gradient Dégradé)
+    \shade[top color=mypurpledark, bottom color=mypurple!85!black] 
+        (current page.north west) -- (current page.north east) 
+        -- ([yshift=-7.6cm]current page.north east) 
+        -- ([yshift=-5.8cm]current page.north west) -- cycle;
+        
+    % 3. Accents dynamiques cyan / pourpre géométrique
+    \fill[poshcyan, opacity=0.80] 
+        ([yshift=-7.6cm]current page.north east) 
+        -- ++(-9.0cm, 0.9cm) 
+        -- ++(9.0cm, -1.9cm) -- cycle;
+        
+    \fill[myred, opacity=0.65] 
+        (current page.north east) 
+        -- ++(-4.2cm, 0) 
+        -- ++(4.2cm, -3.0cm) -- cycle;
+
+    % 4. Réseau de neurones vectoriel discret (Data / Graph Intelligence)
+    \coordinate (n1) at ([xshift=7.5cm, yshift=-2.0cm]current page.north west);
+    \coordinate (n2) at ([xshift=9.0cm, yshift=-1.4cm]current page.north west);
+    \coordinate (n3) at ([xshift=8.6cm, yshift=-3.2cm]current page.north west);
+    \coordinate (n4) at ([xshift=10.5cm, yshift=-2.2cm]current page.north west);
+    \coordinate (n5) at ([xshift=10.2cm, yshift=-3.9cm]current page.north west);
+    \coordinate (n6) at ([xshift=12.2cm, yshift=-2.8cm]current page.north west);
+    \coordinate (n7) at ([xshift=11.8cm, yshift=-4.5cm]current page.north west);
+
+    \draw[white!25, line width=0.6pt] (n1) -- (n2) -- (n4) -- (n6);
+    \draw[white!25, line width=0.6pt] (n1) -- (n3) -- (n5) -- (n7);
+    \draw[white!25, line width=0.6pt] (n2) -- (n5) -- (n6);
+    \draw[white!25, line width=0.6pt] (n3) -- (n2);
+    \draw[white!25, line width=0.6pt] (n4) -- (n7);
+
+    \foreach \pt in {n1,n2,n3,n4,n5,n6,n7} {
+        \fill[white!70] (\pt) circle (2pt);
+        \fill[white!20] (\pt) circle (4.5pt);
+    }
+
+    % Micro-points vectoriels discrets
+    \foreach \x in {6.5,7.2,...,13.5}
+        \foreach \y in {0.8,1.5,...,4.5}
+            \fill[white!15] ([xshift=\x cm, yshift=-\y cm]current page.north west) circle (0.8pt);
+
+    % 5. Ruban inférieur moderne
+    \shade[left color=mypurple, right color=poshcyan] 
+        ([yshift=0.8cm]current page.south west) rectangle ([yshift=0.92cm]current page.south east);
+    \fill[darkblue] 
+        (current page.south west) rectangle ([yshift=0.8cm]current page.south east);
+    \node[anchor=center, white!85, font=\sffamily\scriptsize\bfseries] at ([yshift=0.4cm]current page.south) {
+        \filiere\ --- \filierelong\ $\;\bullet\;$ \ecole\ $\;\bullet\;$ \annee
+    };
+\end{tikzpicture}
+
+% --- EN-TÊTE DE LA PAGE DE GARDE ---
+\vspace*{-1.2cm}
+\noindent\begin{minipage}[t]{0.42\textwidth}
+    % Carte Logo ENSET
+    \begin{tcolorbox}[
+        enhanced,
+        colback=white,
+        colframe=white,
+        boxrule=0pt,
+        arc=7pt,
+        width=5.0cm,
+        height=1.95cm,
+        valign=center,
+        halign=center,
+        drop fuzzy shadow=black!25
+    ]
+        \includegraphics[width=4.3cm, height=1.5cm, keepaspectratio]{images/logo_enset.png}
+    \end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.56\textwidth}
+    \raggedleft
+    \vspace*{0.15cm}
+    {\fontsize{12}{15}\selectfont\sffamily\bfseries\color{white} \ecole}\\[0.15cm]
+    {\sffamily\tiny\color{white!80} \universite}\\[0.2cm]
+    {\sffamily\scriptsize\bfseries\color{poshcyan!40} \filiere\ --- \filierelong}\\[0.1cm]
+    {\sffamily\tiny\color{white!70} \annee}
+\end{minipage}
+
+\vspace*{2.4cm}
+
+% --- BLOC CENTRAL TITRE (HERO CARD) ---
+\begin{center}
+    \begin{tcolorbox}[
+        enhanced,
+        colback=white,
+        colframe=mypurple!30,
+        arc=12pt,
+        boxrule=1pt,
+        drop lifted shadow=mypurple!15,
+        top=1.0cm, bottom=1.0cm, left=1cm, right=1cm
+    ]
+        \centering
+        % Badges de Contexte
+        \badge[poshcyan]{\faLayerGroup\ \module}
+        \hspace{0.5em}
+        \badge[mypurple]{\faGraduationCap\ \filiere}
+        
+        \vspace*{0.6cm}
+        
+        % Type de document
+        {\sffamily\bfseries\normalsize\color{mypurple}\MakeUppercase{\typedoc}}\\[0.35cm]
+        
+        % Titre du projet
+        {\fontsize{23}{28}\selectfont\sffamily\bfseries\color{darkblue} \sujet \par}
+        
+        \vspace*{0.45cm}
+        
+        % Séparateur design dégradé
+        \begin{tikzpicture}
+            \shade[left color=mypurple, right color=poshcyan] (-3,0) rectangle (3,0.06);
+            \fill[mypurple] (-0.3,-0.03) rectangle (0.3,0.09);
+        \end{tikzpicture}
+        
+        \vspace*{0.45cm}
+        
+        % Sous-titre descriptif
+        {\sffamily\small\color{gray!80!black}\itshape \soustitre \par}
+        
+        \vspace*{0.65cm}
+        
+        % Tags technologiques
+        \pill[mypurple]{Spring Cloud}
+        \pill[poshcyan]{Axon}
+        \pill[macgreen!70!black]{Kafka}
+        \pill[poshorange]{React}
+        \pill[myred]{Keycloak}
+    \end{tcolorbox}
+\end{center}
+
+\vspace*{0.4cm}
+
+% --- CARTES JUMELLES : ÉTUDIANT & ENCADRANT ---
+\begin{tcbraster}[raster columns=2, raster equal height, raster column skip=14pt]
+    % Carte Étudiant
+    \begin{tcolorbox}[
+        enhanced,
+        colback=white,
+        colframe=mypurple!35,
+        boxrule=0.8pt,
+        arc=8pt,
+        borderline west={3.5pt}{0pt}{mypurple},
+        drop fuzzy shadow=gray!15,
+        top=9pt, bottom=9pt, left=12pt, right=10pt
+    ]
+        {\sffamily\scriptsize\bfseries\color{mypurple} \faUserGraduate\ \ RÉALISÉ PAR}\par\vspace{3pt}
+        {\sffamily\large\bfseries\color{darkblue} \auteur}\par\vspace{5pt}
+        {\sffamily\footnotesize\color{gray!80!black} \faEnvelope\ \href{mailto:\email}{\email}}\par\vspace{2.5pt}
+        {\sffamily\footnotesize\color{gray!80!black} \faGlobe\ \href{\portfolioUrl}{\portfolioTxt}}\par\vspace{2.5pt}
+        {\sffamily\footnotesize\color{gray!80!black} \faGithub\ \href{https://\github}{\github}}
+    \end{tcolorbox}%
+    % Carte Encadrement
+    \begin{tcolorbox}[
+        enhanced,
+        colback=white,
+        colframe=poshcyan!35,
+        boxrule=0.8pt,
+        arc=8pt,
+        borderline west={3.5pt}{0pt}{poshcyan},
+        drop fuzzy shadow=gray!15,
+        top=9pt, bottom=9pt, left=12pt, right=10pt
+    ]
+        {\sffamily\scriptsize\bfseries\color{poshcyan} \faChalkboardTeacher\ \ ENCADRÉ PAR}\par\vspace{3pt}
+        {\sffamily\large\bfseries\color{darkblue} \encadrant}\par\vspace{5pt}
+        {\sffamily\footnotesize\color{gray!80!black} \faUniversity\ \ecole}\par\vspace{2pt}{\sffamily\scriptsize\color{gray}\faBookReader\ Département Mathématiques et Informatique}
+    \end{tcolorbox}
+\end{tcbraster}
+
+\end{titlepage}
+
+% ------------------------------------------
+% SOMMAIRE
+% ------------------------------------------
+\newpage
+\begin{tcolorbox}[enhanced, colback=mypurplelight!15,
+colframe=mypurple, arc=8pt, boxrule=1.5pt,
+drop fuzzy shadow,
+  top=0.8cm,
+  bottom=0.8cm,
+  left=1cm,
+  right=1cm,
+  title={\sffamily\bfseries\LARGE\color{mypurple}TABLE DES MATIÈRES},
+  coltitle=mypurple,
+  colbacktitle=white,
+  attach boxed title to top center={yshift=-0.8cm}]
+{\sffamily\normalsize\tableofcontents}
+\end{tcolorbox}
+\newpage
+
+% ------------------------------------------
+% CONTENU DE RÉFÉRENCE
+% ------------------------------------------
+
+\section{Contexte et périmètre}
+Le sujet demande une application distribuée gérant les clients, les produits et leurs catégories, ainsi que les commandes multi-lignes. OrderFlow implémente les onze points demandés avec Java 21, Spring Boot 3.5.7, Spring Cloud 2025.0.0 et le starter Axon 4.11.3. Le frontend est développé en React 19 avec TypeScript.
+
+\begin{tcbraster}[raster columns=4,raster equal height,raster column skip=8pt]
+\begin{kpicard}{3}{Domaines}{Clients, catalogue, commandes}\end{kpicard}
+\begin{kpicard}{6}{Processus métier}{Command et Query séparés}\end{kpicard}
+\begin{kpicard}{5 s}{Fenêtre Kafka}{Nombre et montant}\end{kpicard}
+\begin{kpicard}{21}{Tests Java}{Agrégats, JPA, Streams}\end{kpicard}
+\end{tcbraster}
+\begin{focusbox}[CQRS et Event Sourcing]
+Les commandes expriment une intention et sont validées par les agrégats. Les événements immuables constituent la source de vérité dans Axon Server. Les vues de lecture sont des projections MySQL reconstructibles. Une lecture immédiatement après une écriture peut donc être temporairement en retard.
+\end{focusbox}
+\begin{citationbox}
+L'état de l'agrégat résulte de son historique d'événements ; la projection est optimisée pour les consultations.
+\end{citationbox}
+Le périmètre retient la création et la modification des clients, la création du catalogue, la gestion explicite du stock, les commandes avec remises, le cycle de livraison, l'analyse temporelle et le contrôle d'accès.
+
+\newpage
+\section{Architecture technique}
+Chaque domaine dispose de deux applications Spring Boot indépendantes. Les six applications partagent uniquement les contrats immuables du module commun. La Gateway découvre les services dans Eureka. Le Config Server fournit une configuration centrale avec un backend natif versionné.
+\begin{figure}[H]\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+box/.style={draw=mypurple!35,fill=mypurplelight!30,rounded corners=4pt,minimum width=3.5cm,minimum height=1cm,align=center,font=\sffamily\small},
+db/.style={box,fill=macgreen!12,draw=macgreen!60!black},
+arr/.style={-{Stealth},thick,draw=poshcyan}]
+\node[box] (ui) at (0,0) {React / TypeScript};
+\node[box] (kc) at (6,0) {Keycloak\\Code + PKCE / JWT};
+\node[box] (gw) at (0,-2) {Spring Cloud Gateway};
+\node[box] (infra) at (6,-2) {Eureka + Config Server};
+\node[box] (cmd) at (-3,-4.2) {Customer Command\\Inventory Command\\Order Command};
+\node[box] (query) at (3,-4.2) {Customer Query\\Inventory Query\\Order Query};
+\node[box] (axon) at (-3,-7) {Axon Server\\Command / Query Bus\\Event Store};
+\node[db] (mysql) at (3,-7) {MySQL : 3 schémas\\Projections + tokens\\Outbox commandes};
+\node[box] (kafka) at (3,-9.5) {Kafka : orders.created};
+\node[box] (streams) at (-3,-9.5) {Kafka Streams\\Fenêtres de 5 secondes};
+\draw[arr] (ui)--node[left,font=\tiny]{Bearer JWT}(gw);
+\draw[arr,<->] (ui)--(kc);
+\draw[arr,dashed,<->] (gw)--(infra);
+\draw[arr] (gw)--(cmd);\draw[arr] (gw)--(query);
+\draw[arr,<->] (cmd)--(axon);
+\draw[arr] (axon.north east)--(query.south west);
+\draw[arr,<->] (query)--(mysql);
+\draw[arr] (mysql)--node[right,font=\tiny]{Outbox publisher}(kafka);
+\draw[arr] (kafka)--(streams);
+\end{tikzpicture}}
+\caption{Architecture déployable. Les projections lisent les événements Axon ; leur persistance reste propre à chaque service.}\label{fig:architecture}
+\end{figure}
+Le lien inter-domaines de création d'une commande passe par le Query Bus Axon : vérification du client et des produits, puis copie des prix dans les lignes. Aucun service n'accède directement à la base d'un autre domaine.
+
+\newpage
+\section{Diagramme de classes global}
+\begin{figure}[H]\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+cls/.style={draw=mypurple!55,rounded corners=3pt,fill=white,text width=5cm,align=left,font=\sffamily\small,inner sep=11pt},
+rel/.style={-{Stealth},thick,draw=poshcyan}]
+\node[cls] (customer) at (-3,0) {\textbf{Customer}\\\rule{4.8cm}{.3pt}\\id : UUID\\name : String\\address : String\\email : String\\phone : String};
+\node[cls] (category) at (4,0) {\textbf{Category}\\\rule{4.8cm}{.3pt}\\id : UUID\\name : String\\description : String};
+\node[cls] (order) at (-3,-5.5) {\textbf{PurchaseOrder}\\\rule{4.8cm}{.3pt}\\id : UUID\\customerId : UUID\\createdAt : Instant\\deliveryDate : LocalDate\\deliveryAddress : String\\status : OrderStatus\\total : BigDecimal};
+\node[cls] (product) at (4,-5.5) {\textbf{Product}\\\rule{4.8cm}{.3pt}\\id : UUID\\categoryId : UUID\\name : String\\price : BigDecimal\\stock : int\\state : ProductState};
+\node[cls] (line) at (0.5,-11) {\textbf{OrderLine}\\\rule{4.8cm}{.3pt}\\id : UUID\\productId : UUID\\productName : String\\quantity : int\\unitPrice : BigDecimal\\discount : BigDecimal};
+\draw[rel] (customer)--node[left]{1 \quad passe \quad 0..*}(order);
+\draw[rel] (category)--node[right]{1 \quad classe \quad 0..*}(product);
+\draw[rel] (order.south)--node[left]{1 \quad contient \quad 1..*}(line.north west);
+\draw[rel] (line.north east)--node[right]{0..* \quad référence \quad 1}(product.south);
+\end{tikzpicture}}
+\caption{Modèle global logique. Les références traversant les microservices sont des identifiants, sans association JPA distante.}\label{fig:classes}
+\end{figure}
+Les données d'une commande incluent les instantanés du nom du client, du nom du produit et du prix. Une modification future du catalogue ne change donc pas le montant historique de la commande.
+
+\newpage
+\section{Infrastructure Axon Server et Kafka}
+Axon Server assure l'enregistrement des événements et le routage distribué des commandes et des queries. Les identifiants sont des UUID globaux. Les agrégats se reconstruisent en exécutant leurs méthodes annotées \texttt{@EventSourcingHandler} sur l'historique.
+
+Kafka est déployé en mode KRaft avec un seul broker pour la démonstration. Le topic \texttt{orders.created} transporte l'identifiant, le timestamp d'origine et le total monétaire. Les listeners interne Docker et externe local sont distincts pour permettre l'exécution dans IntelliJ.
+
+\begin{table}[H]\centering
+\begin{modernTable}{colspec={l X c}}
+Composant & Usage & Port local \\
+Axon Server & Event Store et routage gRPC & 8124 \\
+Console Axon & Inspection des applications et événements & 8024 \\
+Kafka & Broker de messages, accès externe & 9094 \\
+MySQL & Trois schémas de lecture & 3307 \\
+Keycloak & Realm OrderFlow et clés de signature & 8180 \\
+\end{modernTable}\caption{Infrastructure locale.}\label{tab:infra}
+\end{table}
+\begin{calloutNote}[Persistance]
+Les volumes Docker conservent l'historique Axon, les données MySQL, Kafka, Keycloak et le stockage local Streams. Un arrêt des conteneurs ne doit pas effacer ces volumes.
+\end{calloutNote}
+
+\section{Customer-Service}
+Le module Command reçoit les créations et modifications de clients. L'agrégat vérifie les champs obligatoires, les tailles et le format de l'email. Il émet \texttt{CustomerCreated} ou \texttt{CustomerUpdated}. Le module Query applique ces événements dans la table de lecture et expose des queries de liste et de détail.
+
+La séparation est physique : deux JAR et deux applications peuvent être démarrés indépendamment. Les contrôleurs de lecture utilisent le Query Gateway Axon ; les handlers interrogent le repository JPA.
+\begin{etapebox}\textbf{Écriture} : POST d'un client avec un JWT ADMIN, validation, événement stocké, réponse contenant l'identifiant.\end{etapebox}
+\begin{etapebox}\textbf{Projection} : le tracking processor met à jour MySQL. Son token est persisté pour reprendre après un redémarrage.\end{etapebox}
+\begin{etapebox}\textbf{Lecture} : GET d'un client avec un JWT USER ou ADMIN ; la query retourne le DTO de lecture.\end{etapebox}
+
+\newpage
+\section{Inventory-Service}
+Les catégories et les produits sont deux types d'agrégats. La catégorie d'un nouveau produit est vérifiée via le Query Bus. Le prix est strictement positif et utilise au maximum deux décimales. Le stock ne peut pas devenir négatif ni dépasser la capacité d'un entier.
+
+Les états sont Disponible, Rupture, Production et Abandon. Une baisse du stock à zéro provoque automatiquement l'état Rupture ; un réapprovisionnement réactive un produit auparavant en rupture. L'abandon est définitif.
+
+\begin{vscodebox}[style=draculajava]{ProductAggregate.java : variation du stock}
+@CommandHandler public void handle(ChangeStock c) {
+        require(state!=ProductState.DISCONTINUED,"Produit abandonné");
+        long next=(long)stock+c.delta(); require(next>=0 && next<=Integer.MAX_VALUE,"Stock insuffisant ou dépassement");
+        require(c.delta()!=0,"Variation nulle");
+        ProductState nextState=next==0 ? ProductState.OUT_OF_STOCK : state==ProductState.OUT_OF_STOCK ? ProductState.AVAILABLE : state;
+        apply(new StockChanged(id,(int)next,nextState));
+    }
+\end{vscodebox}
+\begin{calloutTip}[Évolution déterministe]
+Les handlers de sourcing appliquent uniquement les événements. Les validations et les décisions restent dans les handlers de commandes, afin qu'un replay ne dépende pas de la date courante ou d'une API externe.
+\end{calloutTip}
+
+\section{Order-Service}
+Une commande comprend entre une et cent lignes, avec un seul regroupement par produit. Chaque ligne contient une quantité positive, le prix issu du catalogue et une remise entre zéro et un. Le montant est calculé avec \texttt{BigDecimal} et un arrondi de chaque ligne à deux décimales.
+
+Le service vérifie l'existence du client, la disponibilité et la quantité projetée des produits. Les dates et l'adresse de livraison sont validées. Les statuts suivent un automate explicite : Créée, Activée, En préparation, Expédiée, Livrée ; l'abandon reste possible avant expédition.
+\begin{focusbox}[Exemple monétaire]
+Deux unités à 100,50 MAD avec une remise de 10\% donnent : $2 \times 100{,}50 \times (1-0{,}10)=180{,}90$ MAD. Le prix et le total sont calculés côté serveur.
+\end{focusbox}
+\begin{calloutWarning}[Périmètre de gestion du stock]
+La commande contrôle une projection du stock mais ne réserve et ne décrémente pas les unités. Des commandes concurrentes peuvent donc dépasser le stock. Une saga de réservation avec compensation est l'extension nécessaire pour une garantie commerciale complète.
+\end{calloutWarning}
+
+\newpage
+\section{Gateway, Discovery et Config Service}
+La Gateway utilise des destinations \texttt{lb://} résolues par Eureka. Les routes distinguent les chemins \texttt{/api/commands}, \texttt{/api/queries} et \texttt{/api/analytics}. Le registre contient les applications actives et permet de résoudre leurs instances.
+
+Le Config Server fournit les propriétés du répertoire \texttt{config-repo}, monté dans son conteneur. Les clients importent cette configuration au démarrage. Les variables d'environnement adaptent les URL d'infrastructure entre Docker et IntelliJ sans modifier le code Java.
+
+\begin{table}[H]\centering
+\begin{modernTable}{colspec={l X}}
+Service & Responsabilité \\
+Gateway & Routage HTTP, contrôle des JWT et rôles \\
+Eureka & Découverte des instances enregistrées \\
+Config Server & Configuration mutualisée versionnée \\
+Actuator & État de santé des processus \\
+\end{modernTable}\caption{Services techniques.}\label{tab:tech}
+\end{table}
+
+\section{Analyse temps réel avec Kafka Streams}
+La projection de \texttt{OrderCreated} et son enregistrement d'outbox sont validés dans une même transaction MySQL. Le publisher réessaie les messages non envoyés et ne marque une entrée comme envoyée qu'après l'accusé de Kafka.
+
+Une panne après l'envoi et avant le marquage peut générer un doublon. Chaque fenêtre conserve les identifiants des commandes déjà comptées. Le timestamp original est réutilisé lors d'une reprise, de sorte qu'un doublon vise la même fenêtre. La topologie utilise \texttt{exactly\_once\_v2}, une tolérance de retard de dix secondes et une rétention d'une heure.
+\begin{vscodebox}[style=draculajava]{AnalyticsTopology.java : fenêtre et agrégation}
+.groupBy((id,event) -> "ALL",Grouped.with(Serdes.String(),events))
+            .windowedBy(TimeWindows.ofSizeAndGrace(Duration.ofSeconds(5),Duration.ofSeconds(10)))
+            .aggregate(WindowTotals::new,(key,event,total) -> total.add(event),
+                Materialized.<String,WindowTotals,WindowStore<org.apache.kafka.common.utils.Bytes,byte[]>>as(STORE)
+                    .withKeySerde(Serdes.String()).withValueSerde(totals).withRetention(Duration.ofHours(1)));
+\end{vscodebox}
+Les Interactive Queries lisent les fenêtres non vides. Le frontend les actualise toutes les trois secondes. La métrique porte sur les commandes créées, y compris celles abandonnées ultérieurement ; ce n'est pas un chiffre d'affaires encaissé. Le replay Axon reconstruit les projections sans republier l'historique vers Kafka.
+
+\newpage
+\section{Frontend React}
+L'espace de gestion comporte six écrans : vue d'ensemble, commandes, clients, produits, catégories et activité. Le catalogue et les commandes sont consultables sous forme de tableaux ; les formulaires permettent les actions d'administration et affichent les erreurs du serveur.
+
+Le frontend ne simule aucune donnée métier. Les jeux d'exemple sont créés par un script appelant les vraies API. Après une création, l'interface attend l'apparition de la projection. Les prix affichés et les statistiques proviennent des services backend.
+
+\begin{table}[H]\centering
+\begin{featureTable}{colspec={X c c}}
+Fonction & USER & ADMIN \\
+Lire les clients, produits et commandes & \greencheck & \greencheck \\
+Lire les statistiques & \greencheck & \greencheck \\
+Créer ou modifier un client & \redcross & \greencheck \\
+Gérer le catalogue et les stocks & \redcross & \greencheck \\
+Créer une commande et changer son statut & \redcross & \greencheck \\
+\end{featureTable}\caption{Matrice d'autorisation.}\label{tab:roles}
+\end{table}
+Les contrôles visuels sont documentés dans le fichier de validation du dépôt.
+
+\newpage
+\section{Sécurité OAuth2 et OpenID Connect}
+Le realm \texttt{orderflow} définit les rôles USER et ADMIN. React utilise le client public \texttt{orderflow-web}, le flux Authorization Code et PKCE S256. Les tokens restent en mémoire dans l'adaptateur Keycloak et sont renouvelés avant les appels API.
+
+La Gateway et les services métier agissent comme des Resource Servers. Ils valident la signature du JWT, son expiration et son émetteur. Les rôles de \texttt{realm\_access} sont convertis en autorités Spring Security. Les GET sont accessibles à USER ou ADMIN, les écritures seulement à ADMIN. L'accès sans token reçoit 401 ; un rôle insuffisant reçoit 403.
+
+Dans Docker, l'émetteur reste l'adresse publique de Keycloak ; l'URL JWKS utilise son nom interne. Cela évite de confondre l'identité de l'émetteur et la résolution réseau des conteneurs.
+\begin{calloutDanger}[Comptes locaux de démonstration]
+Les mots de passe importés, HTTP et le mode \texttt{start-dev} sont prévus pour l'examen local. Le client technique \texttt{orderflow-smoke} autorise le grant password pour les scripts ; il n'est pas utilisé par React. Une mise en production exige TLS, secrets externes et retrait de ce client de test.
+\end{calloutDanger}
+
+\section{Déploiement et organisation Maven}
+Le projet parent contient douze modules Java, dont deux bibliothèques communes. Chaque module suit la structure standard Maven \texttt{src/main/java}, \texttt{src/main/resources} et \texttt{src/test/java}. IntelliJ importe directement le POM racine avec le JDK 21.
+
+\begin{terminalbox}[ahmed@sdia: orderflow]
+(*@\poshprompt{ahmed}{orderflow}@*)
+(*@\poshcmd@*)./mvnw clean verify
+(*@\poshprompt{ahmed}{orderflow}@*)
+(*@\poshcmd@*)docker compose --profile app up -d --build
+(*@\poshprompt{ahmed}{orderflow}@*)
+(*@\poshcmd@*)python3 scripts/seed-demo.py
+(*@\poshprompt{ahmed}{orderflow}@*)
+(*@\poshcmd@*)python3 scripts/smoke.py
+\end{terminalbox}
+Le profil Docker par défaut démarre l'infrastructure seule. Le profil \texttt{app} ajoute dix applications Java et le frontend. Les anciens conteneurs de l'utilisateur sont conservés : les ressources de ce projet sont isolées par le nom Compose OrderFlow.
+
+\newpage
+\section{Validation et analyse des résultats}
+Les vingt et un tests Java couvrent les validations clients, les variations de stock, les transitions interdites, les remises, les dates, la projection JPA, l'outbox et les frontières temporelles Kafka. Le \texttt{TopologyTestDriver} injecte deux fois une même commande et vérifie qu'elle n'est comptée qu'une fois dans une fenêtre de cinq secondes.
+
+La compilation des treize projets du réacteur Maven (parent compris) a abouti avec succès. Le frontend compile en mode production et son audit npm ne signale aucune vulnérabilité. Le fichier de validation du dépôt détaille les vérifications de déploiement et du parcours réel.
+
+\begin{calloutNote}[Limites et évolutions]
+Les endpoints de liste ne sont pas paginés. L'analytics tourne sur une instance ; un déploiement multi-instance doit router les Interactive Queries vers les partitions propriétaires. Le catalogue n'inclut pas de suppression ni de recherche SQL avancée. Ces choix concentrent la réalisation sur les fonctionnalités essentielles du sujet.
+\end{calloutNote}
+
+\section{Références et attribution}
+L'organisation en agrégats, commandes, événements, projections et query handlers s'inspire du dépôt pédagogique de Hafssa Miftah Idrissi. Son second dépôt a servi de référence pour le realm Keycloak, les rôles et la vérification des JWT. L'implémentation adapte ces principes aux trois domaines de l'examen avec une séparation physique Command/Query.
+\begin{itemize}
+\item \href{https://github.com/Hafssa-MI/Event-Sourcing-CQRS-Spring-Axon}{Hafssa-MI : Event Sourcing et CQRS avec Spring et Axon}.
+\item \href{https://github.com/Hafssa-MI/S-curit-des-syst-mes-distribu-s---Oauth2-OIDC-Keycloak}{Hafssa-MI : sécurité OAuth2, OIDC et Keycloak}.
+\item \href{https://docs.axoniq.io/axon-framework-reference/4.11/axon-framework-commands/modeling/aggregate/}{Documentation officielle Axon : agrégats et événements}.
+\item \href{https://spring.io/projects/spring-cloud}{Documentation officielle Spring Cloud : compatibilité des versions}.
+\item \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia}{Code source : ahmed-douyry/orderflow-cqrs-sdia}.
+\end{itemize}
+\end{document}

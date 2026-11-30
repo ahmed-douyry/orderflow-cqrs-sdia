@@ -12,3 +12,8 @@ work/
 **/*.synctex.gz
 
 *.tsbuildinfo
+
+**/__pycache__/
+*.pyc
+**/.playwright-cli/
+*.listing
