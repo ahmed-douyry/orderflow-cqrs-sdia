@@ -1,0 +1,231 @@
+{
+  "purpose": "Sélection fonctionnelle du rapport ; les illustrations documentaires et les doublons sont exclus.",
+  "functionalCases": 10,
+  "imageCount": 19,
+  "cases": [
+    {
+      "title": "Déploiement et découverte des services",
+      "purpose": "Vérifier que les applications sont démarrées, découvrables et utilisables.",
+      "proofs": [
+        {
+          "source": 2,
+          "kind": "function",
+          "title": "Registre Eureka",
+          "caption": "Les huit applications sont enregistrées avec le statut UP.",
+          "image": "progression/images/02-function.png",
+          "summary": ""
+        },
+        {
+          "source": 8,
+          "kind": "function",
+          "title": "État des conteneurs",
+          "caption": "État réellement observé des conteneurs Docker du projet.",
+          "image": "progression/images/08-function.png",
+          "summary": ""
+        },
+        {
+          "source": 8,
+          "kind": "test",
+          "title": "Disponibilité des API",
+          "caption": "Le script attend des API utilisables et confirme leur disponibilité.",
+          "image": "progression/images/08-test.png",
+          "summary": "Le script de disponibilité retourne READY pour la Gateway, Keycloak, les quatre lectures métier et Kafka Streams. Les huit clients Eureka sont UP et quinze conteneurs sont en fonctionnement."
+        }
+      ]
+    },
+    {
+      "title": "Connexion des applications à Axon",
+      "purpose": "Vérifier la connexion des six applications métier et la compatibilité du transport gRPC.",
+      "proofs": [
+        {
+          "source": 6,
+          "kind": "function",
+          "title": "Console Axon Server",
+          "caption": "Les six applications Command et Query sont connectées au contexte default.",
+          "image": "progression/images/06-function.png",
+          "summary": ""
+        },
+        {
+          "source": 6,
+          "kind": "test",
+          "title": "Compatibilité gRPC",
+          "caption": "Résultat du test de compatibilité de gRPC avec Guava.",
+          "image": "progression/images/06-test.png",
+          "summary": "Le test de compatibilité gRPC réussit avec la version de Guava fixée par le POM. La console Axon affiche les six applications métier connectées au contexte default."
+        }
+      ]
+    },
+    {
+      "title": "Clients et validation des données",
+      "purpose": "Vérifier la consultation des clients, leur modification et le refus des données invalides.",
+      "proofs": [
+        {
+          "source": 4,
+          "kind": "function",
+          "title": "Répertoire des clients",
+          "caption": "Le répertoire affiche les clients persistés, dont le client modifié après le test.",
+          "image": "progression/images/04-function.png",
+          "summary": ""
+        },
+        {
+          "source": 4,
+          "kind": "test",
+          "title": "Validation et erreurs métier",
+          "caption": "Les données invalides sont refusées et les modifications acceptées sont projetées.",
+          "image": "progression/images/04-test.png",
+          "summary": "Un email invalide et un retrait de stock excessif sont refusés avec HTTP 400. Le stock reste inchangé après le refus. La modification du client est ensuite visible dans la projection ; les quatre tests ApiErrors réussissent."
+        }
+      ]
+    },
+    {
+      "title": "Catalogue et cycle du stock",
+      "purpose": "Vérifier les produits, leurs prix et les transitions de disponibilité liées au stock.",
+      "proofs": [
+        {
+          "source": 7,
+          "kind": "function",
+          "title": "Catalogue des produits",
+          "caption": "Les prix, états et quantités disponibles sont consultables dans le catalogue.",
+          "image": "progression/images/07-function.png",
+          "summary": ""
+        },
+        {
+          "source": 7,
+          "kind": "test",
+          "title": "Rupture et réapprovisionnement",
+          "caption": "Le stock passe à zéro, puis est réapprovisionné ; les états sont projetés.",
+          "image": "progression/images/07-test.png",
+          "summary": "Le retrait jusqu’à zéro produit OUT_OF_STOCK. Le réapprovisionnement rétablit AVAILABLE. Les changements explicites vers PRODUCTION puis AVAILABLE sont également projetés."
+        }
+      ]
+    },
+    {
+      "title": "Catégories et lectures distribuées",
+      "purpose": "Vérifier les catégories et les réponses typées qui traversent Axon avant de rejoindre React.",
+      "proofs": [
+        {
+          "source": 9,
+          "kind": "function",
+          "title": "Liste des catégories",
+          "caption": "Les catégories persistées sont affichées dans l’application.",
+          "image": "progression/images/09-function.png",
+          "summary": ""
+        },
+        {
+          "source": 9,
+          "kind": "test",
+          "title": "Sérialisation des lectures",
+          "caption": "Les quatre listes métier conservent leurs champs et leurs types après transport.",
+          "image": "progression/images/09-test.png",
+          "summary": "Les quatre tests de sérialisation des réponses réussissent. Les API renvoient des listes non vides : sept clients, six catégories, neuf produits et sept commandes lors de cette collecte."
+        }
+      ]
+    },
+    {
+      "title": "Commande, remise et livraison",
+      "purpose": "Vérifier une commande créée avec remise, livrée puis retrouvée dans la projection MySQL.",
+      "proofs": [
+        {
+          "source": 11,
+          "kind": "function",
+          "title": "Commande livrée",
+          "caption": "Deux unités à 100,50 MAD, avec 10 % de remise, donnent un total de 180,90 MAD.",
+          "image": "progression/images/11-function.png",
+          "summary": "Les deux tests JPA de projection et d’outbox réussissent. Les requêtes MySQL retrouvent la commande au statut DELIVERED avec un total de 180,90 MAD, ainsi que les entrées de l’outbox marquées comme envoyées."
+        }
+      ]
+    },
+    {
+      "title": "Analyse Kafka Streams sur cinq secondes",
+      "purpose": "Vérifier que les commandes alimentent le nombre et le montant de chaque fenêtre temporelle.",
+      "proofs": [
+        {
+          "source": 10,
+          "kind": "function",
+          "title": "Activité en direct",
+          "caption": "Le graphique affiche le nombre et le montant des commandes par fenêtre de cinq secondes.",
+          "image": "progression/images/10-function.png",
+          "summary": ""
+        },
+        {
+          "source": 10,
+          "kind": "test",
+          "title": "Fenêtre et déduplication",
+          "caption": "Résultats du test de topologie et du parcours réel jusqu’à Kafka Streams.",
+          "image": "progression/images/10-test.png",
+          "summary": "Le test de topologie Kafka réussit, notamment pour les doublons. Le parcours réel retrouve sa commande dans une fenêtre de 5000 millisecondes avec un montant de 180,90 MAD."
+        }
+      ]
+    },
+    {
+      "title": "Session administrateur et contrôle des rôles",
+      "purpose": "Vérifier l’accès à l’interface et les autorisations appliquées par les API.",
+      "proofs": [
+        {
+          "source": 3,
+          "kind": "function",
+          "title": "Tableau de bord connecté",
+          "caption": "L’application affiche la session ADMIN et les données métier persistées.",
+          "image": "progression/images/03-function.png",
+          "summary": ""
+        },
+        {
+          "source": 2,
+          "kind": "test",
+          "title": "Autorisations HTTP",
+          "caption": "Accès anonyme refusé, lecture USER autorisée et écriture USER refusée.",
+          "image": "progression/images/02-test.png",
+          "summary": "Les quatre tests de sécurité réussissent. Les appels réels donnent 401 sans authentification, 200 pour la lecture USER et 403 pour une écriture USER."
+        }
+      ]
+    },
+    {
+      "title": "Utilisation sur mobile et tablette",
+      "purpose": "Vérifier la navigation et la largeur des formulaires sur les trois formats d’écran.",
+      "proofs": [
+        {
+          "source": 12,
+          "kind": "function",
+          "title": "Formulaire mobile",
+          "caption": "Le formulaire de commande tient dans un écran de 390 pixels de large.",
+          "image": "progression/images/12-function.png",
+          "summary": ""
+        },
+        {
+          "source": 12,
+          "kind": "test",
+          "title": "Mesures du navigateur",
+          "caption": "Largeurs réellement mesurées du document et du dialogue, sans débordement.",
+          "image": "progression/images/12-test.png",
+          "summary": "Les documents ne débordent pas aux largeurs 1440, 768 et 390 pixels. Sur mobile, le dialogue mesure 366 pixels et son contenu 366 pixels : il tient dans le viewport de 390 pixels."
+        }
+      ]
+    },
+    {
+      "title": "Bilan de la campagne de tests",
+      "purpose": "Rassembler le résultat global du réacteur Java et des scénarios distribués.",
+      "proofs": [
+        {
+          "source": 13,
+          "kind": "test",
+          "title": "Tests Java et intégration",
+          "caption": "Résultats réels des 34 tests Java et des huit scénarios de bout en bout.",
+          "image": "images/tests-globaux-verifies.png",
+          "summary": "La relance complète du réacteur Maven termine avec BUILD SUCCESS : 34 tests, aucun échec, aucune erreur et aucun test ignoré. Les huit scénarios de bout en bout réussissent également."
+        }
+      ]
+    }
+  ],
+  "excludedImages": {
+    "01-function": "Tableau de structure Maven déjà décrit dans le corps du rapport ; ne montre pas une fonctionnalité exécutée.",
+    "01-test": "Résultats des agrégats déjà inclus dans le bilan global ; répétition.",
+    "03-test": "Contrôles de sécurité et de largeur déjà montrés dans les cas dédiés ; répétition.",
+    "05-function": "Capture de la page de garde du rapport : aucune fonctionnalité applicative démontrée.",
+    "05-test": "Parcours distribué déjà visible dans le bilan global ; répétition.",
+    "11-test": "Longue liste de tables techniques et valeur BIT peu lisible ; remplacée par un tableau de résultats ciblés, issu des mêmes preuves.",
+    "13-function": "Capture d’une page du rapport à l’intérieur du rapport ; redondance documentaire.",
+    "14-function": "Capture du README ; ne démontre pas une fonctionnalité de l’application.",
+    "14-test": "Validation du format et des dimensions des images ; ce n’est pas un test fonctionnel métier.",
+    "13-test": "Résultats conservés dans une présentation retitrée « Campagne de tests Java et intégration », sans référence à une démonstration du rapport."
+  }
+}

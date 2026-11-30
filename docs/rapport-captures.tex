@@ -1,0 +1,287 @@
+\clearpage
+\appendix
+\section{Validation des fonctionnalités en images}
+\label{ann:captures}
+Cette annexe présente dix vérifications fonctionnelles et techniques. Les captures montrent l'application exécutée, ses services et les résultats de tests associés. La présentation suit les usages et les composants du système.
+
+\begin{tcbraster}[raster columns=4,raster equal height,raster column skip=8pt]
+\begin{kpicard}{10}{Vérifications}{Fonctionnelles et techniques}\end{kpicard}
+\begin{kpicard}{19}{Captures}{Vues et résultats utiles}\end{kpicard}
+\begin{kpicard}{34}{Tests Java}{Aucun échec ni erreur}\end{kpicard}
+\begin{kpicard}{8}{Scénarios}{Parcours distribués}\end{kpicard}
+\end{tcbraster}
+
+\begin{calloutNote}[Origine des preuves]
+Les vues applicatives proviennent du navigateur connecté aux services réels. Les tableaux de déploiement et de tests reprennent les résultats de la campagne exécutée sur la version finale du projet. Les fichiers JSON associés conservent les paramètres, les noms des tests et leurs horodatages.
+\end{calloutNote}
+
+\begin{table}[H]\centering
+\begin{modernTable}{colspec={c X c},rowsep=4pt,cells={font=\sffamily\footnotesize}}
+Cas & Vérification & Pages \\
+01 & Déploiement et découverte des services & \pageref{fig:case-01-1}--\pageref{fig:case-01-3} \\
+02 & Connexion des applications à Axon & \pageref{fig:case-02-1}--\pageref{fig:case-02-2} \\
+03 & Clients et validation des données & \pageref{fig:case-03-1}--\pageref{fig:case-03-2} \\
+04 & Catalogue et cycle du stock & \pageref{fig:case-04-1}--\pageref{fig:case-04-2} \\
+05 & Catégories et lectures distribuées & \pageref{fig:case-05-1}--\pageref{fig:case-05-2} \\
+06 & Commande, remise et livraison & \pageref{fig:case-06-1} \\
+07 & Analyse Kafka Streams sur cinq secondes & \pageref{fig:case-07-1}--\pageref{fig:case-07-2} \\
+08 & Session administrateur et contrôle des rôles & \pageref{fig:case-08-1}--\pageref{fig:case-08-2} \\
+09 & Utilisation sur mobile et tablette & \pageref{fig:case-09-1}--\pageref{fig:case-09-2} \\
+10 & Bilan de la campagne de tests & \pageref{fig:case-10-1} \\
+\end{modernTable}\caption{Index des vérifications illustrées.}\label{tab:captures-index}\end{table}
+
+\clearpage
+\subsection{Déploiement et découverte des services}
+Vérifier que les applications sont démarrées, découvrables et utilisables.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{progression/images/02-function.png}
+\end{tcolorbox}
+\caption{Les huit applications sont enregistrées avec le statut UP.}\label{fig:case-01-1}
+\end{figure}
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/02.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection*{État des conteneurs}
+État réellement observé des conteneurs Docker du projet.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{progression/images/08-function.png}
+\end{tcolorbox}
+\caption{État réellement observé des conteneurs Docker du projet.}\label{fig:case-01-2}
+\end{figure}
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/08.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection*{Disponibilité des API}
+Le script attend des API utilisables et confirme leur disponibilité.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{progression/images/08-test.png}
+\end{tcolorbox}
+\caption{Le script attend des API utilisables et confirme leur disponibilité.}\label{fig:case-01-3}
+\end{figure}
+\noindent\textbf{Résultat vérifié.} Le script de disponibilité retourne READY pour la Gateway, Keycloak, les quatre lectures métier et Kafka Streams. Les huit clients Eureka sont UP et quinze conteneurs sont en fonctionnement.
+
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/08.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection{Connexion des applications à Axon}
+Vérifier la connexion des six applications métier et la compatibilité du transport gRPC.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{progression/images/06-function.png}
+\end{tcolorbox}
+\caption{Les six applications Command et Query sont connectées au contexte default.}\label{fig:case-02-1}
+\end{figure}
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/06.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection*{Compatibilité gRPC}
+Résultat du test de compatibilité de gRPC avec Guava.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{progression/images/06-test.png}
+\end{tcolorbox}
+\caption{Résultat du test de compatibilité de gRPC avec Guava.}\label{fig:case-02-2}
+\end{figure}
+\noindent\textbf{Résultat vérifié.} Le test de compatibilité gRPC réussit avec la version de Guava fixée par le POM. La console Axon affiche les six applications métier connectées au contexte default.
+
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/06.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection{Clients et validation des données}
+Vérifier la consultation des clients, leur modification et le refus des données invalides.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{progression/images/04-function.png}
+\end{tcolorbox}
+\caption{Le répertoire affiche les clients persistés, dont le client modifié après le test.}\label{fig:case-03-1}
+\end{figure}
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/04.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection*{Validation et erreurs métier}
+Les données invalides sont refusées et les modifications acceptées sont projetées.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{progression/images/04-test.png}
+\end{tcolorbox}
+\caption{Les données invalides sont refusées et les modifications acceptées sont projetées.}\label{fig:case-03-2}
+\end{figure}
+\noindent\textbf{Résultat vérifié.} Un email invalide et un retrait de stock excessif sont refusés avec HTTP 400. Le stock reste inchangé après le refus. La modification du client est ensuite visible dans la projection ; les quatre tests ApiErrors réussissent.
+
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/04.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection{Catalogue et cycle du stock}
+Vérifier les produits, leurs prix et les transitions de disponibilité liées au stock.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{progression/images/07-function.png}
+\end{tcolorbox}
+\caption{Les prix, états et quantités disponibles sont consultables dans le catalogue.}\label{fig:case-04-1}
+\end{figure}
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/07.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection*{Rupture et réapprovisionnement}
+Le stock passe à zéro, puis est réapprovisionné ; les états sont projetés.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{progression/images/07-test.png}
+\end{tcolorbox}
+\caption{Le stock passe à zéro, puis est réapprovisionné ; les états sont projetés.}\label{fig:case-04-2}
+\end{figure}
+\noindent\textbf{Résultat vérifié.} Le retrait jusqu’à zéro produit OUT\_OF\_STOCK. Le réapprovisionnement rétablit AVAILABLE. Les changements explicites vers PRODUCTION puis AVAILABLE sont également projetés.
+
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/07.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection{Catégories et lectures distribuées}
+Vérifier les catégories et les réponses typées qui traversent Axon avant de rejoindre React.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{progression/images/09-function.png}
+\end{tcolorbox}
+\caption{Les catégories persistées sont affichées dans l’application.}\label{fig:case-05-1}
+\end{figure}
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/09.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection*{Sérialisation des lectures}
+Les quatre listes métier conservent leurs champs et leurs types après transport.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{progression/images/09-test.png}
+\end{tcolorbox}
+\caption{Les quatre listes métier conservent leurs champs et leurs types après transport.}\label{fig:case-05-2}
+\end{figure}
+\noindent\textbf{Résultat vérifié.} Les quatre tests de sérialisation des réponses réussissent. Les API renvoient des listes non vides : sept clients, six catégories, neuf produits et sept commandes lors de cette collecte.
+
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/09.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection{Commande, remise et livraison}
+Vérifier une commande créée avec remise, livrée puis retrouvée dans la projection MySQL.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.46\textheight,keepaspectratio]{progression/images/11-function.png}
+\end{tcolorbox}
+\caption{Deux unités à 100,50 MAD, avec 10 \% de remise, donnent un total de 180,90 MAD.}\label{fig:case-06-1}
+\end{figure}
+\noindent\textbf{Résultat vérifié.} Les deux tests JPA de projection et d’outbox réussissent. Les requêtes MySQL retrouvent la commande au statut DELIVERED avec un total de 180,90 MAD, ainsi que les entrées de l’outbox marquées comme envoyées.
+
+\begin{table}[H]\centering
+\begin{modernTable}{colspec={l X},rowsep=3pt,cells={font=\sffamily\footnotesize}}
+Contrôle & Résultat observé \\
+Ligne de commande & 2 unités à 100,50 MAD ; remise de 10 \% \\
+Calcul monétaire & $2 \times 100{,}50 \times (1-0{,}10)=180{,}90$ MAD \\
+Statut final & DELIVERED dans l'API et dans MySQL \\
+Projection et outbox & Deux tests JPA réussis ; sept entrées d'outbox envoyées lors de la collecte \\
+\end{modernTable}\caption{Vérifications ciblées de la commande et de sa projection.}\end{table}
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/11.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection{Analyse Kafka Streams sur cinq secondes}
+Vérifier que les commandes alimentent le nombre et le montant de chaque fenêtre temporelle.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{progression/images/10-function.png}
+\end{tcolorbox}
+\caption{Le graphique affiche le nombre et le montant des commandes par fenêtre de cinq secondes.}\label{fig:case-07-1}
+\end{figure}
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/10.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection*{Fenêtre et déduplication}
+Résultats du test de topologie et du parcours réel jusqu’à Kafka Streams.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{progression/images/10-test.png}
+\end{tcolorbox}
+\caption{Résultats du test de topologie et du parcours réel jusqu’à Kafka Streams.}\label{fig:case-07-2}
+\end{figure}
+\noindent\textbf{Résultat vérifié.} Le test de topologie Kafka réussit, notamment pour les doublons. Le parcours réel retrouve sa commande dans une fenêtre de 5000 millisecondes avec un montant de 180,90 MAD.
+
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/10.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection{Session administrateur et contrôle des rôles}
+Vérifier l’accès à l’interface et les autorisations appliquées par les API.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{progression/images/03-function.png}
+\end{tcolorbox}
+\caption{L’application affiche la session ADMIN et les données métier persistées.}\label{fig:case-08-1}
+\end{figure}
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/03.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection*{Autorisations HTTP}
+Accès anonyme refusé, lecture USER autorisée et écriture USER refusée.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{progression/images/02-test.png}
+\end{tcolorbox}
+\caption{Accès anonyme refusé, lecture USER autorisée et écriture USER refusée.}\label{fig:case-08-2}
+\end{figure}
+\noindent\textbf{Résultat vérifié.} Les quatre tests de sécurité réussissent. Les appels réels donnent 401 sans authentification, 200 pour la lecture USER et 403 pour une écriture USER.
+
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/02.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection{Utilisation sur mobile et tablette}
+Vérifier la navigation et la largeur des formulaires sur les trois formats d’écran.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{progression/images/12-function.png}
+\end{tcolorbox}
+\caption{Le formulaire de commande tient dans un écran de 390 pixels de large.}\label{fig:case-09-1}
+\end{figure}
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/12.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection*{Mesures du navigateur}
+Largeurs réellement mesurées du document et du dialogue, sans débordement.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{progression/images/12-test.png}
+\end{tcolorbox}
+\caption{Largeurs réellement mesurées du document et du dialogue, sans débordement.}\label{fig:case-09-2}
+\end{figure}
+\noindent\textbf{Résultat vérifié.} Les documents ne débordent pas aux largeurs 1440, 768 et 390 pixels. Sur mobile, le dialogue mesure 366 pixels et son contenu 366 pixels : il tient dans le viewport de 390 pixels.
+
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/12.json}{résultats structurés de la vérification}.}
+
+\clearpage
+\subsection{Bilan de la campagne de tests}
+Rassembler le résultat global du réacteur Java et des scénarios distribués.
+\begin{figure}[H]\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=mypurple!20,boxrule=0.6pt,arc=4pt,drop fuzzy shadow,boxsep=0pt,left=4pt,right=4pt,top=4pt,bottom=4pt]
+\centering
+\includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{images/tests-globaux-verifies.png}
+\end{tcolorbox}
+\caption{Résultats réels des 34 tests Java et des huit scénarios de bout en bout.}\label{fig:case-10-1}
+\end{figure}
+\noindent\textbf{Résultat vérifié.} La relance complète du réacteur Maven termine avec BUILD SUCCESS : 34 tests, aucun échec, aucune erreur et aucun test ignoré. Les huit scénarios de bout en bout réussissent également.
+
+\noindent{\sffamily\footnotesize\color{gray}Preuves détaillées : \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia/blob/main/docs/progression/results/13.json}{résultats structurés de la vérification}.}

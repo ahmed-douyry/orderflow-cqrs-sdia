@@ -1,0 +1,32 @@
+{
+  "step": 14,
+  "title": "Captures et documentation du README",
+  "captureContext": "Version finale, collecte du 30 novembre 2026. Pas de test rétroactif de la révision historique.",
+  "evidence": {
+    "images": [
+      {
+        "path": "docs/images/dashboard-desktop.png",
+        "bytes": 148758,
+        "width": 1440,
+        "height": 1454
+      },
+      {
+        "path": "docs/images/order-detail.png",
+        "bytes": 36302,
+        "width": 780,
+        "height": 554
+      },
+      {
+        "path": "docs/images/mobile-form.png",
+        "bytes": 43188,
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "checks": [
+      "Trois fichiers PNG valides",
+      "Chemins relatifs présents dans le README",
+      "Images identiques à celles du dépôt"
+    ]
+  }
+}

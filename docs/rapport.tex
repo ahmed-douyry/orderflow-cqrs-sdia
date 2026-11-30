@@ -1088,8 +1088,8 @@ Gérer le catalogue et les stocks & \redcross & \greencheck \\
 Créer une commande et changer son statut & \redcross & \greencheck \\
 \end{featureTable}\caption{Matrice d'autorisation.}\label{tab:roles}
 \end{table}
-\begin{figure}[H]\centering\begin{tcolorbox}[colback=white,colframe=mypurple!20,drop fuzzy shadow]\includegraphics[width=\textwidth]{images/dashboard-desktop.png}\end{tcolorbox}\caption{Vue d'ensemble et commandes persistées.}\end{figure}
-\begin{figure}[H]\centering\begin{tcolorbox}[colback=white,colframe=mypurple!20,drop fuzzy shadow]\includegraphics[width=\textwidth]{images/order-detail.png}\end{tcolorbox}\caption{Détail des lignes et cycle de livraison.}\end{figure}
+
+
 
 
 \newpage
@@ -1144,6 +1144,8 @@ Les contrôles navigateur portent sur les largeurs 1440, 768 et 390 pixels, la n
 Les endpoints de liste ne sont pas paginés. L'analytics tourne sur une instance ; un déploiement multi-instance doit router les Interactive Queries vers les partitions propriétaires. Le catalogue n'inclut pas de suppression ni de recherche SQL avancée. Ces choix concentrent la réalisation sur les fonctionnalités essentielles du sujet.
 \end{calloutNote}
 
+Les captures des fonctionnalités et des tests sont rassemblées dans le \hyperref[ann:captures]{dossier de validation fonctionnelle en annexe}, avec un index par fonctionnalité et les résultats vérifiés.
+
 \section{Références et attribution}
 L'organisation en agrégats, commandes, événements, projections et query handlers s'inspire du dépôt pédagogique de Hafssa Miftah Idrissi. Son second dépôt a servi de référence pour le realm Keycloak, les rôles et la vérification des JWT. L'implémentation adapte ces principes aux trois domaines de l'examen avec une séparation physique Command/Query.
 \begin{itemize}
@@ -1153,4 +1155,5 @@ L'organisation en agrégats, commandes, événements, projections et query handl
 \item \href{https://spring.io/projects/spring-cloud}{Documentation officielle Spring Cloud : compatibilité des versions}.
 \item \href{https://github.com/ahmed-douyry/orderflow-cqrs-sdia}{Code source : ahmed-douyry/orderflow-cqrs-sdia}.
 \end{itemize}
+\input{rapport-captures.tex}
 \end{document}

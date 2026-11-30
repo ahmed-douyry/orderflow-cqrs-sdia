@@ -1,0 +1,142 @@
+[
+  {
+    "step": 1,
+    "title": "Fondations Maven et agrégats",
+    "description": "La structure Maven et les douze modules Java.",
+    "functionImage": "images/01-function.png",
+    "testImage": "images/01-test.png",
+    "result": "results/01.json",
+    "commitSubject": "feat: initialize Maven CQRS services and Axon domain model",
+    "page": "01.md"
+  },
+  {
+    "step": 2,
+    "title": "Routage et sécurité des services",
+    "description": "Les huit applications enregistrées dans Eureka.",
+    "functionImage": "images/02-function.png",
+    "testImage": "images/02-test.png",
+    "result": "results/02.json",
+    "commitSubject": "feat: secure distributed routing and five-second Kafka analytics",
+    "page": "02.md"
+  },
+  {
+    "step": 3,
+    "title": "Frontend React et authentification",
+    "description": "Le tableau de bord connecté et les commandes persistées.",
+    "functionImage": "images/03-function.png",
+    "testImage": "images/03-test.png",
+    "result": "results/03.json",
+    "commitSubject": "feat: build React operations workspace with Keycloak PKCE",
+    "page": "03.md"
+  },
+  {
+    "step": 4,
+    "title": "Erreurs métier distribuées",
+    "description": "Le répertoire des clients consultable et modifiable.",
+    "functionImage": "images/04-function.png",
+    "testImage": "images/04-test.png",
+    "result": "results/04.json",
+    "commitSubject": "fix: propagate projection failures and validate distributed domain errors",
+    "page": "04.md"
+  },
+  {
+    "step": 5,
+    "title": "Rapport et parcours de démonstration",
+    "description": "La page de garde du rapport SDIA.",
+    "functionImage": "images/05-function.png",
+    "testImage": "images/05-test.png",
+    "result": "results/05.json",
+    "commitSubject": "docs: add SDIA report, deployment guide and end-to-end scenarios",
+    "page": "05.md"
+  },
+  {
+    "step": 6,
+    "title": "Compatibilité Axon et gRPC",
+    "description": "Les applications métier connectées à Axon Server.",
+    "functionImage": "images/06-function.png",
+    "testImage": "images/06-test.png",
+    "result": "results/06.json",
+    "commitSubject": "fix: align Guava with Axon gRPC and guard runtime compatibility",
+    "page": "06.md"
+  },
+  {
+    "step": 7,
+    "title": "Lisibilité du catalogue React",
+    "description": "Les produits, leurs prix, leurs états et leurs stocks.",
+    "functionImage": "images/07-function.png",
+    "testImage": "images/07-test.png",
+    "result": "results/07.json",
+    "commitSubject": "refactor: format sources and improve React readability and contrast",
+    "page": "07.md"
+  },
+  {
+    "step": 8,
+    "title": "Démarrage progressif et disponibilité",
+    "description": "Les conteneurs démarrés et la disponibilité des lectures métier.",
+    "functionImage": "images/08-function.png",
+    "testImage": "images/08-test.png",
+    "result": "results/08.json",
+    "commitSubject": "fix: sequence Docker startup behind service readiness checks",
+    "page": "08.md"
+  },
+  {
+    "step": 9,
+    "title": "Listes typées et réponses de lecture",
+    "description": "Les catégories et les lectures qui traversent Axon.",
+    "functionImage": "images/09-function.png",
+    "testImage": "images/09-test.png",
+    "result": "results/09.json",
+    "commitSubject": "fix: preserve typed query responses and validation details across Axon",
+    "page": "09.md"
+  },
+  {
+    "step": 10,
+    "title": "Stockage Kafka et fenêtres de cinq secondes",
+    "description": "L’activité des commandes dans Kafka Streams.",
+    "functionImage": "images/10-function.png",
+    "testImage": "images/10-test.png",
+    "result": "results/10.json",
+    "commitSubject": "fix: initialize Kafka storage and reduce Docker memory pressure",
+    "page": "10.md"
+  },
+  {
+    "step": 11,
+    "title": "Projection MySQL et outbox",
+    "description": "Une commande livrée, son montant et ses lignes.",
+    "functionImage": "images/11-function.png",
+    "testImage": "images/11-test.png",
+    "result": "results/11.json",
+    "commitSubject": "fix: stabilize Axon identity, Kafka memory and MySQL order projection",
+    "page": "11.md"
+  },
+  {
+    "step": 12,
+    "title": "Formulaires adaptés au mobile",
+    "description": "Le formulaire de commande dans un écran de 390 pixels.",
+    "functionImage": "images/12-function.png",
+    "testImage": "images/12-test.png",
+    "result": "results/12.json",
+    "commitSubject": "fix: keep React dialogs within the mobile viewport",
+    "page": "12.md"
+  },
+  {
+    "step": 13,
+    "title": "Rapport final et résultats de validation",
+    "description": "La synthèse des tests dans le rapport final.",
+    "functionImage": "images/13-function.png",
+    "testImage": "images/13-test.png",
+    "result": "results/13.json",
+    "commitSubject": "docs: finalize SDIA report and record verified end-to-end results",
+    "page": "13.md"
+  },
+  {
+    "step": 14,
+    "title": "Captures et documentation du README",
+    "description": "Le rendu local du README avec ses captures réelles.",
+    "functionImage": "images/14-function.png",
+    "testImage": "images/14-test.png",
+    "result": "results/14.json",
+    "commitSubject": "docs: showcase dashboard, order detail and mobile screenshots in README",
+    "page": "14.md"
+  }
+]

@@ -4,6 +4,34 @@ Application de gestion de clients, produits et commandes. Les trois domaines son
 
 **Auteur : Ahmed Douyry · Master SDIA · ENSET Mohammedia · 2026–2027**
 
+## Aperçu de l’application
+
+### Tableau de bord et activité en direct
+
+Les commandes persistées, leurs statuts et les statistiques Kafka Streams par fenêtre de cinq secondes.
+
+![Tableau de bord OrderFlow avec commandes et statistiques Kafka Streams](docs/images/dashboard-desktop.png)
+
+### Détail d’une commande
+
+Les articles, les quantités, les remises, le total et la prochaine étape de livraison.
+
+![Détail d’une commande avec deux articles et les actions de livraison](docs/images/order-detail.png)
+
+### Formulaire sur mobile
+
+La création d’une commande sur un écran de 390 pixels de large.
+
+<p align="center">
+  <img src="docs/images/mobile-form.png" alt="Formulaire de création de commande sur mobile" width="360">
+</p>
+
+## Progression illustrée par commit
+
+Les **14 étapes de l’historique** disposent chacune d’une capture de fonctionnalité et d’une capture du test correspondant : [consulter la progression illustrée](docs/progression/README.md).
+
+Les preuves ont été collectées sur la version finale ; les fiches indiquent les résultats réels et distinguent ces vérifications des dates rééchelonnées des commits.
+
 ## Démarrage avec Docker
 
 Prérequis : JDK 21, Docker Compose v2, Node 22 pour le développement. Le wrapper fournit Maven. Pour les 15 conteneurs applicatifs, prévoir idéalement 4 à 6 Go de RAM disponibles pour Docker. Les JVM sont limitées pour la démonstration ; une initialisation ponctuelle prépare les droits du volume Kafka avant le démarrage du broker.
@@ -241,8 +269,8 @@ Le dossier `docs` contient le rapport PDF et sa source LaTeX, les diagrammes et 
 - [Documentation Axon : agrégats](https://docs.axoniq.io/axon-framework-reference/4.11/axon-framework-commands/modeling/aggregate/)
 - [Compatibilité Spring Cloud / Spring Boot](https://spring.io/projects/spring-cloud)
 
-L'implémentation adapte ces principes au domaine de l'examen et sépare les six processus Command/Query. L'historique Git utilise les heures réelles de travail du 30 novembre 2026, dans le créneau demandé, sans antidatage.
+L'implémentation adapte ces principes au domaine de l'examen et sépare les six processus Command/Query.
 
 ## Rapport et validation
 
-Le [rapport PDF](docs/rapport.pdf), sa [source LaTeX](docs/rapport.tex), les [résultats de validation](docs/validation.md) et les captures de l’application se trouvent dans `docs/`. Le rapport contient les réponses aux onze points du sujet.
+Le [rapport PDF](docs/rapport.pdf), sa [source LaTeX](docs/rapport.tex), les [résultats de validation](docs/validation.md) et les captures de l’application se trouvent dans `docs/`. Le rapport contient les réponses aux onze points du sujet. Une annexe de validation retient 19 captures pertinentes pour 10 vérifications fonctionnelles et techniques, avec les résultats de test associés. Les captures de la page de garde, du rapport et du README en sont exclues.
