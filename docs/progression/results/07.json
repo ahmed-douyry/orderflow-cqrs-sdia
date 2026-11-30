@@ -1,0 +1,41 @@
+{
+  "step": 7,
+  "title": "Lisibilité du catalogue React",
+  "captureContext": "Version finale, collecte du 30 novembre 2026. Pas de test rétroactif de la révision historique.",
+  "evidence": {
+    "inventory": {
+      "observedAt": "2026-11-30T23:29:18.965897+00:00",
+      "productId": "250c6209-f939-49f7-bdb3-eb7aae3a5f7d",
+      "checks": [
+        {
+          "delta": -10,
+          "stock": 0,
+          "state": "OUT_OF_STOCK"
+        },
+        {
+          "delta": 10,
+          "stock": 10,
+          "state": "AVAILABLE"
+        },
+        {
+          "explicitState": "PRODUCTION",
+          "observedState": "PRODUCTION"
+        },
+        {
+          "explicitState": "AVAILABLE",
+          "observedState": "AVAILABLE"
+        }
+      ]
+    },
+    "desktop": {
+      "observedAt": "2026-11-30T23:30:20.903Z",
+      "viewport": 1440,
+      "documentWidth": 1440
+    },
+    "tablet": {
+      "observedAt": "2026-11-30T23:30:29.240Z",
+      "viewport": 768,
+      "documentWidth": 768
+    }
+  }
+}

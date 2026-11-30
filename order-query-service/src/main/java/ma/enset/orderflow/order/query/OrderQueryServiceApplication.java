@@ -1,7 +1,12 @@
 package ma.enset.orderflow.order.query;
-        import org.springframework.boot.SpringApplication;
-        import org.springframework.boot.autoconfigure.SpringBootApplication;
-        @SpringBootApplication
 
-        @org.springframework.context.annotation.Import(ma.enset.orderflow.security.ApiSecurity.class)
-        public class OrderQueryServiceApplication { public static void main(String[] args) { SpringApplication.run(OrderQueryServiceApplication.class,args); } }
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+@org.springframework.context.annotation.Import(ma.enset.orderflow.security.ApiSecurity.class)
+public class OrderQueryServiceApplication {
+  public static void main(String[] args) {
+    SpringApplication.run(OrderQueryServiceApplication.class, args);
+  }
+}

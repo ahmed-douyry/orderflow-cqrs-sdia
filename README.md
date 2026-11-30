@@ -220,6 +220,8 @@ Un replay Axon reconstruit les vues sans republier les commandes historiques dan
 
 Le périmètre privilégie les fonctionnalités importantes du sujet. La création d'une commande vérifie la disponibilité et le stock projeté ; **elle ne réserve ni ne décrémente le stock**. Des commandes concurrentes peuvent donc dépasser le stock disponible. Une saga de réservation/compensation est l'extension à ajouter pour un processus commercial complet. Le stock reste géré explicitement par les commandes Inventory. L'analytics est configuré pour une instance ; plusieurs instances nécessitent le routage des Interactive Queries vers les partitions propriétaires. Les API de liste ne sont pas paginées.
 
+Le POM parent fixe Guava 33.4.8-jre : la version 14 apportée transitivement par Eureka ne fournit pas certaines méthodes utilisées par gRPC/Axon. Cette compatibilité est vérifiée au démarrage réel des services.
+
 Les configurations locales (HTTP, `start-dev`, `ddl-auto=update`, mots de passe de démonstration et endpoints d'administration) servent à l'examen. Un déploiement public demanderait TLS, secrets externes, migrations SQL et filtrage des consoles techniques.
 
 ## Rapport et sources d'inspiration
