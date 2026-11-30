@@ -1,0 +1,24 @@
+{
+  "step": 12,
+  "title": "Formulaires adaptés au mobile",
+  "captureContext": "Version finale, collecte du 30 novembre 2026. Pas de test rétroactif de la révision historique.",
+  "evidence": {
+    "desktop": {
+      "observedAt": "2026-11-30T23:30:20.903Z",
+      "viewport": 1440,
+      "documentWidth": 1440
+    },
+    "tablet": {
+      "observedAt": "2026-11-30T23:30:29.240Z",
+      "viewport": 768,
+      "documentWidth": 768
+    },
+    "mobile": {
+      "observedAt": "2026-11-30T23:31:46.646Z",
+      "viewport": 390,
+      "documentWidth": 390,
+      "dialogWidth": 366,
+      "dialogContentWidth": 366
+    }
+  }
+}
