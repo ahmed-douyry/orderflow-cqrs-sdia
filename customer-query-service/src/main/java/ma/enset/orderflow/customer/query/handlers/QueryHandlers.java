@@ -16,10 +16,11 @@ public class QueryHandlers {
   }
 
   @org.axonframework.queryhandling.QueryHandler
-  public java.util.List<CustomerView> all(AllCustomers q) {
-    return customers.findAll(org.springframework.data.domain.Sort.by("id")).stream()
-        .map(Customer::view)
-        .toList();
+  public Customers all(AllCustomers q) {
+    return new Customers(
+        customers.findAll(org.springframework.data.domain.Sort.by("id")).stream()
+            .map(Customer::view)
+            .toList());
   }
 
   @org.axonframework.queryhandling.QueryHandler

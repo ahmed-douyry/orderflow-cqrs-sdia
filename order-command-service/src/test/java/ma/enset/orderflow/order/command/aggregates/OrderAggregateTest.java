@@ -30,7 +30,7 @@ class OrderAggregateTest {
     fixture
         .givenNoPriorActivity()
         .when(new CreateOrder("o", "c", "Ahmed", time, date, "Casa", List.of()))
-        .expectException(IllegalArgumentException.class);
+        .expectException(ma.enset.orderflow.api.DomainViolation.class);
   }
 
   @Test
@@ -38,7 +38,7 @@ class OrderAggregateTest {
     fixture
         .givenNoPriorActivity()
         .when(new CreateOrder("o", "c", "Ahmed", time, date, "Casa", List.of(line, line)))
-        .expectException(IllegalArgumentException.class);
+        .expectException(ma.enset.orderflow.api.DomainViolation.class);
   }
 
   @Test
@@ -47,7 +47,7 @@ class OrderAggregateTest {
     fixture
         .givenNoPriorActivity()
         .when(new CreateOrder("o", "c", "Ahmed", time, date, "Casa", List.of(l)))
-        .expectException(IllegalArgumentException.class);
+        .expectException(ma.enset.orderflow.api.DomainViolation.class);
   }
 
   @Test
@@ -55,7 +55,7 @@ class OrderAggregateTest {
     fixture
         .givenNoPriorActivity()
         .when(new CreateOrder("o", "c", "Ahmed", time, date.minusDays(20), "Casa", List.of(line)))
-        .expectException(IllegalArgumentException.class);
+        .expectException(ma.enset.orderflow.api.DomainViolation.class);
   }
 
   @Test
@@ -63,7 +63,7 @@ class OrderAggregateTest {
     fixture
         .given(initial)
         .when(new ChangeOrderStatus("o", OrderStatus.DELIVERED))
-        .expectException(IllegalArgumentException.class);
+        .expectException(ma.enset.orderflow.api.DomainViolation.class);
   }
 
   @Test
@@ -79,7 +79,7 @@ class OrderAggregateTest {
     fixture
         .given(initial, new OrderStatusChanged("o", OrderStatus.DELIVERED))
         .when(new ChangeOrderStatus("o", OrderStatus.ABANDONED))
-        .expectException(IllegalArgumentException.class);
+        .expectException(ma.enset.orderflow.api.DomainViolation.class);
   }
 
   @Test
@@ -87,6 +87,6 @@ class OrderAggregateTest {
     fixture
         .given(initial, new OrderStatusChanged("o", OrderStatus.SHIPPED))
         .when(new ChangeOrderStatus("o", OrderStatus.ABANDONED))
-        .expectException(IllegalArgumentException.class);
+        .expectException(ma.enset.orderflow.api.DomainViolation.class);
   }
 }

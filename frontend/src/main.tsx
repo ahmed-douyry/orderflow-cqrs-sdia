@@ -292,6 +292,8 @@ function App() {
           </div>
           <button
             className="profile"
+            aria-label="Se déconnecter"
+            title="Se déconnecter"
             onClick={() => void auth.logout({ redirectUri: location.origin })}
           >
             <span className="avatar">

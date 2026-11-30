@@ -206,6 +206,8 @@ Toutes les routes suivantes passent par la Gateway. Les GET nécessitent `USER` 
 
 Le prix est relu côté serveur dans le catalogue par le Query Bus Axon ; le navigateur ne peut pas imposer un prix. Une réponse `202` confirme l'enregistrement de la commande, pas la disponibilité immédiate de sa projection. Les scripts et React attendent cette cohérence éventuelle.
 
+Sur le bus Axon, les réponses de liste utilisent les records `Customers`, `Categories`, `Products` et `Orders`. Leurs champs typés préservent les DTO et les lignes imbriquées lors du passage JSON/gRPC. Les contrôleurs REST exposent toujours des tableaux JSON. Les refus métier utilisent `DomainViolation` avec des détails structurés (`code=VALIDATION`, `message`) pour être traduits en HTTP 400 après le transport distribué.
+
 Le client `orderflow-smoke` autorise le grant password **uniquement pour les scripts de démonstration locaux**. Le client React `orderflow-web` le désactive et impose PKCE S256. Chaque service vérifie lui-même la signature, l'expiration, l'issuer et les rôles du JWT, même après le contrôle de la Gateway. L'issuer reste l'URL publique `localhost:8180`, tandis que la récupération des clés utilise `keycloak:8080` dans Docker.
 
 ## Kafka Streams et fiabilité

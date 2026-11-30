@@ -15,35 +15,25 @@ public class QueryController {
 
   @GetMapping("/categories")
   public java.util.List<CategoryView> categories() {
-    return queries
-        .query(
-            new AllCategories(),
-            org.axonframework.messaging.responsetypes.ResponseTypes.multipleInstancesOf(
-                CategoryView.class))
-        .join();
+    return queries.query(new AllCategories(), Categories.class).join().items();
   }
 
   @GetMapping("/categories/{id}")
   public CategoryView category(@PathVariable String id) {
-    CategoryView v = queries.query(new CategoryById(id), CategoryView.class).join();
-    if (v == null) throw new java.util.NoSuchElementException("Élément introuvable");
-    return v;
+    CategoryView value = queries.query(new CategoryById(id), CategoryView.class).join();
+    if (value == null) throw new java.util.NoSuchElementException("Élément introuvable");
+    return value;
   }
 
   @GetMapping("/products")
   public java.util.List<ProductView> products() {
-    return queries
-        .query(
-            new AllProducts(),
-            org.axonframework.messaging.responsetypes.ResponseTypes.multipleInstancesOf(
-                ProductView.class))
-        .join();
+    return queries.query(new AllProducts(), Products.class).join().items();
   }
 
   @GetMapping("/products/{id}")
   public ProductView product(@PathVariable String id) {
-    ProductView v = queries.query(new ProductById(id), ProductView.class).join();
-    if (v == null) throw new java.util.NoSuchElementException("Élément introuvable");
-    return v;
+    ProductView value = queries.query(new ProductById(id), ProductView.class).join();
+    if (value == null) throw new java.util.NoSuchElementException("Élément introuvable");
+    return value;
   }
 }

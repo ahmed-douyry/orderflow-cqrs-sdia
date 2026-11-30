@@ -15,18 +15,13 @@ public class QueryController {
 
   @GetMapping("/orders")
   public java.util.List<OrderView> orders() {
-    return queries
-        .query(
-            new AllOrders(),
-            org.axonframework.messaging.responsetypes.ResponseTypes.multipleInstancesOf(
-                OrderView.class))
-        .join();
+    return queries.query(new AllOrders(), Orders.class).join().items();
   }
 
   @GetMapping("/orders/{id}")
   public OrderView order(@PathVariable String id) {
-    OrderView v = queries.query(new OrderById(id), OrderView.class).join();
-    if (v == null) throw new java.util.NoSuchElementException("Élément introuvable");
-    return v;
+    OrderView value = queries.query(new OrderById(id), OrderView.class).join();
+    if (value == null) throw new java.util.NoSuchElementException("Élément introuvable");
+    return value;
   }
 }

@@ -127,17 +127,25 @@ public final class Domain {
 
   public record AllCustomers() {}
 
+  public record Customers(List<CustomerView> items) {}
+
   public record CustomerById(String id) {}
 
   public record AllCategories() {}
+
+  public record Categories(List<CategoryView> items) {}
 
   public record CategoryById(String id) {}
 
   public record AllProducts() {}
 
+  public record Products(List<ProductView> items) {}
+
   public record ProductById(String id) {}
 
   public record AllOrders() {}
+
+  public record Orders(List<OrderView> items) {}
 
   public record OrderById(String id) {}
 

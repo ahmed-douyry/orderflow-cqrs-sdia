@@ -6,7 +6,7 @@ public final class Rules {
   private Rules() {}
 
   public static void require(boolean condition, String message) {
-    if (!condition) throw new IllegalArgumentException(message);
+    if (!condition) throw new DomainViolation(message);
   }
 
   public static void text(String value, String name) {

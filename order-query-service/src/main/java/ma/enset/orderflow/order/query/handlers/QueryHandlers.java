@@ -9,21 +9,22 @@ import org.springframework.transaction.annotation.Transactional;
 @Component
 @Transactional(readOnly = true)
 public class QueryHandlers {
-  private final PurchaseOrderRepository purchaseOrders;
+  private final PurchaseOrderRepository orders;
 
-  public QueryHandlers(PurchaseOrderRepository purchaseOrders) {
-    this.purchaseOrders = purchaseOrders;
+  public QueryHandlers(PurchaseOrderRepository orders) {
+    this.orders = orders;
   }
 
   @org.axonframework.queryhandling.QueryHandler
-  public java.util.List<OrderView> all(AllOrders q) {
-    return purchaseOrders.findAll(org.springframework.data.domain.Sort.by("id")).stream()
-        .map(PurchaseOrder::view)
-        .toList();
+  public Orders all(AllOrders q) {
+    return new Orders(
+        orders.findAll(org.springframework.data.domain.Sort.by("id")).stream()
+            .map(PurchaseOrder::view)
+            .toList());
   }
 
   @org.axonframework.queryhandling.QueryHandler
   public OrderView one(OrderById q) {
-    return purchaseOrders.findById(q.id()).map(PurchaseOrder::view).orElse(null);
+    return orders.findById(q.id()).map(PurchaseOrder::view).orElse(null);
   }
 }

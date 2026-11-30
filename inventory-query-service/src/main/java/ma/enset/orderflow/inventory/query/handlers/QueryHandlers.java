@@ -9,31 +9,33 @@ import org.springframework.transaction.annotation.Transactional;
 @Component
 @Transactional(readOnly = true)
 public class QueryHandlers {
-  private final CategoryRepository categorys;
+  private final CategoryRepository categories;
   private final ProductRepository products;
 
-  public QueryHandlers(CategoryRepository categorys, ProductRepository products) {
-    this.categorys = categorys;
+  public QueryHandlers(CategoryRepository categories, ProductRepository products) {
+    this.categories = categories;
     this.products = products;
   }
 
   @org.axonframework.queryhandling.QueryHandler
-  public java.util.List<CategoryView> all(AllCategories q) {
-    return categorys.findAll(org.springframework.data.domain.Sort.by("id")).stream()
-        .map(Category::view)
-        .toList();
+  public Categories all(AllCategories q) {
+    return new Categories(
+        categories.findAll(org.springframework.data.domain.Sort.by("id")).stream()
+            .map(Category::view)
+            .toList());
   }
 
   @org.axonframework.queryhandling.QueryHandler
   public CategoryView one(CategoryById q) {
-    return categorys.findById(q.id()).map(Category::view).orElse(null);
+    return categories.findById(q.id()).map(Category::view).orElse(null);
   }
 
   @org.axonframework.queryhandling.QueryHandler
-  public java.util.List<ProductView> all(AllProducts q) {
-    return products.findAll(org.springframework.data.domain.Sort.by("id")).stream()
-        .map(Product::view)
-        .toList();
+  public Products all(AllProducts q) {
+    return new Products(
+        products.findAll(org.springframework.data.domain.Sort.by("id")).stream()
+            .map(Product::view)
+            .toList());
   }
 
   @org.axonframework.queryhandling.QueryHandler

@@ -23,7 +23,7 @@ class CustomerAggregateTest {
     fixture
         .givenNoPriorActivity()
         .when(new CreateCustomer("c", "Ahmed", "Casa", "bad", "06"))
-        .expectException(IllegalArgumentException.class);
+        .expectException(ma.enset.orderflow.api.DomainViolation.class);
   }
 
   @Test

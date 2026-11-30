@@ -16,5 +16,6 @@ Les tests Java ont été relancés : **34 tests, 0 échec, 0 erreur, 0 ignoré**
 | 06 | Compatibilité Axon et gRPC | [Fiche](./06.md) · [Fonctionnalité](images/06-function.png) · [Test](images/06-test.png) |
 | 07 | Lisibilité du catalogue React | [Fiche](./07.md) · [Fonctionnalité](images/07-function.png) · [Test](images/07-test.png) |
 | 08 | Démarrage progressif et disponibilité | [Fiche](./08.md) · [Fonctionnalité](images/08-function.png) · [Test](images/08-test.png) |
+| 09 | Listes typées et réponses de lecture | [Fiche](./09.md) · [Fonctionnalité](images/09-function.png) · [Test](images/09-test.png) |
 
 Les sorties JSON et les noms des tests sont fournis dans `results/`. Les captures de test affichent ces résultats réels, sans exposer de JWT ni de mot de passe.

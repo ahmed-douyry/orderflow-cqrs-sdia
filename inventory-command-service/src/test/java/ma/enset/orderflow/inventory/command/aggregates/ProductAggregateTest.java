@@ -19,7 +19,7 @@ class ProductAggregateTest {
     fixture
         .given(initial)
         .when(new ChangeStock("p", -5))
-        .expectException(IllegalArgumentException.class);
+        .expectException(ma.enset.orderflow.api.DomainViolation.class);
   }
 
   @Test
@@ -43,7 +43,7 @@ class ProductAggregateTest {
     fixture
         .given(initial)
         .when(new ChangeStock("p", Integer.MAX_VALUE))
-        .expectException(IllegalArgumentException.class);
+        .expectException(ma.enset.orderflow.api.DomainViolation.class);
   }
 
   @Test
@@ -51,7 +51,7 @@ class ProductAggregateTest {
     fixture
         .given(initial, new ProductStateChanged("p", ProductState.DISCONTINUED))
         .when(new ChangeStock("p", 1))
-        .expectException(IllegalArgumentException.class);
+        .expectException(ma.enset.orderflow.api.DomainViolation.class);
   }
 
   @Test
@@ -59,6 +59,6 @@ class ProductAggregateTest {
     fixture
         .givenNoPriorActivity()
         .when(new CreateProduct("p", "Clavier", "cat", BigDecimal.TEN, 0, ProductState.AVAILABLE))
-        .expectException(IllegalArgumentException.class);
+        .expectException(ma.enset.orderflow.api.DomainViolation.class);
   }
 }

@@ -1,0 +1,121 @@
+{
+  "step": 9,
+  "title": "Listes typées et réponses de lecture",
+  "captureContext": "Version finale, collecte du 30 novembre 2026. Pas de test rétroactif de la révision historique.",
+  "evidence": {
+    "queries": {
+      "observedAt": "2026-11-30T23:29:18.965897+00:00",
+      "request": "GET /api/queries/{customers,categories,products,orders}",
+      "views": {
+        "customers": {
+          "count": 7,
+          "fields": [
+            "id",
+            "name",
+            "address",
+            "email",
+            "phone"
+          ],
+          "sample": {
+            "id": "04109add-3fcf-401a-94c5-ea9202b03585",
+            "name": "Client test 1796079285",
+            "address": "Mohammedia",
+            "email": "test@example.ma",
+            "phone": "0600000000"
+          }
+        },
+        "categories": {
+          "count": 6,
+          "fields": [
+            "id",
+            "name",
+            "description"
+          ],
+          "sample": {
+            "id": "13bb0b17-d072-40ae-a348-b9ac5abfee49",
+            "name": "Informatique",
+            "description": "Matériel de bureau et périphériques"
+          }
+        },
+        "products": {
+          "count": 9,
+          "fields": [
+            "id",
+            "name",
+            "categoryId",
+            "price",
+            "stock",
+            "state"
+          ],
+          "sample": {
+            "id": "1d888ef5-3e57-4e96-9001-d663118ee555",
+            "name": "Support ordinateur",
+            "categoryId": "875e20be-e771-4429-9f35-51c69c4afe7a",
+            "price": 350.0,
+            "stock": 48,
+            "state": "AVAILABLE"
+          }
+        },
+        "orders": {
+          "count": 7,
+          "fields": [
+            "id",
+            "customerId",
+            "customerName",
+            "createdAt",
+            "deliveryDate",
+            "deliveryAddress",
+            "status",
+            "lines",
+            "total"
+          ],
+          "sample": {
+            "id": "13319d0d-4adf-4c74-b651-3aebb28da031",
+            "customerId": "6cf35b28-7118-4a97-a5f5-ed29ce9d6c32",
+            "customerName": "Client test 1796079520",
+            "createdAt": "2026-11-30T22:58:47.258180Z",
+            "deliveryDate": "2026-12-02",
+            "deliveryAddress": "Casablanca",
+            "status": "DELIVERED",
+            "lines": [
+              {
+                "id": "5c859666-e1d7-46c1-8cca-b577beb73f3d",
+                "productId": "bb58ebe6-1a63-4811-8d65-60397637e2a8",
+                "productName": "Produit test 1796079520",
+                "quantity": 2,
+                "unitPrice": 100.5,
+                "discount": 0.1
+              }
+            ],
+            "total": 180.9
+          }
+        }
+      }
+    },
+    "junit": {
+      "command": "mvn -B -ntp verify",
+      "totals": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "name": "ma.enset.orderflow.api.QueryPayloadSerializationTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "timestamp": null,
+          "cases": [
+            "productListsKeepDecimalPricesAndEnums",
+            "customerListsKeepTheirRecordType",
+            "orderListsKeepDatesAndNestedLines",
+            "categoryListsKeepTheirRecordType"
+          ]
+        }
+      ]
+    }
+  }
+}
