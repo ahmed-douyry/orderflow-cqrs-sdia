@@ -1,0 +1,99 @@
+{
+  "step": 1,
+  "title": "Fondations Maven et agrégats",
+  "captureContext": "Version finale, collecte du 30 novembre 2026. Pas de test rétroactif de la révision historique.",
+  "evidence": {
+    "structure": {
+      "observedAt": "2026-11-30T23:29:18.965897+00:00",
+      "command": "Lecture du pom.xml et des répertoires src/main",
+      "javaModules": 12,
+      "modules": [
+        "common-api",
+        "common-security",
+        "customer-command-service",
+        "customer-query-service",
+        "inventory-command-service",
+        "inventory-query-service",
+        "order-command-service",
+        "order-query-service",
+        "analytics-service",
+        "discovery-service",
+        "config-service",
+        "gateway-service"
+      ],
+      "standardDirectories": {
+        "common-api": true,
+        "common-security": true,
+        "customer-command-service": true,
+        "customer-query-service": true,
+        "inventory-command-service": true,
+        "inventory-query-service": true,
+        "order-command-service": true,
+        "order-query-service": true,
+        "analytics-service": true,
+        "discovery-service": true,
+        "config-service": true,
+        "gateway-service": true
+      }
+    },
+    "junit": {
+      "command": "mvn -B -ntp verify",
+      "totals": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "name": "ma.enset.orderflow.inventory.command.aggregates.ProductAggregateTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "timestamp": null,
+          "cases": [
+            "refusesStockOverflow",
+            "discontinuationIsFinal",
+            "availableNeedsStock",
+            "refusesNegativeStock",
+            "replenishmentChangesState",
+            "emptyStockChangesState"
+          ]
+        },
+        {
+          "name": "ma.enset.orderflow.order.command.aggregates.OrderAggregateTest",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "timestamp": null,
+          "cases": [
+            "cannotSkipLifecycle",
+            "activatesOrder",
+            "refusesPastDelivery",
+            "computesDiscountedTotal",
+            "refusesInvalidDiscount",
+            "refusesEmptyOrder",
+            "refusesRepeatedProducts",
+            "deliveredIsTerminal",
+            "shippedCannotBeAbandoned"
+          ]
+        },
+        {
+          "name": "ma.enset.orderflow.customer.command.aggregates.CustomerAggregateTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "timestamp": null,
+          "cases": [
+            "createsCustomer",
+            "refusesInvalidEmail",
+            "updatesExistingCustomer"
+          ]
+        }
+      ]
+    }
+  }
+}

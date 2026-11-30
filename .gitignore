@@ -1,0 +1,12 @@
+**/target/
+**/node_modules/
+**/dist/
+.idea/
+*.iml
+.env
+*.log
+work/
+**/*.aux
+**/*.toc
+**/*.out
+**/*.synctex.gz

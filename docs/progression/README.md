@@ -1,0 +1,13 @@
+# Progression illustrée par commit
+
+Chaque étape associe une capture de la fonctionnalité à une capture de son test, avec les résultats structurés consultables.
+
+**Contexte des preuves :** captures et tests collectés sur la version finale le 30 novembre 2026, puis rattachés aux étapes correspondantes. Ils ne sont pas des captures contemporaines des commits historiques. Les dates réelles de vérification figurent dans les fichiers de résultats.
+
+Les tests Java ont été relancés : **34 tests, 0 échec, 0 erreur, 0 ignoré**. Le parcours distribué réel valide **8 scénarios**. Les lectures et écritures utilisent la Gateway, Keycloak, Axon Server, MySQL et Kafka.
+
+| Étape | Fonctionnalité ou correctif | Captures et résultats |
+|---|---|---|
+| 01 | Fondations Maven et agrégats | [Fiche](./01.md) · [Fonctionnalité](images/01-function.png) · [Test](images/01-test.png) |
+
+Les sorties JSON et les noms des tests sont fournis dans `results/`. Les captures de test affichent ces résultats réels, sans exposer de JWT ni de mot de passe.
